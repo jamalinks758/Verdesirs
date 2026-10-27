@@ -1,1343 +1,433 @@
 <!DOCTYPE html>
 <!--
-═══════════════════════════════════════════════════════════════════════
-  JamaLinks — LEGAL PAGE CONFIG SYSTEM v3.0
-  ───────────────────────────────────────────────────────────────────
-  HOW TO USE:
-  1. Scroll to the <script id="jl-config"> block below the <body> tag
-  2. Fill in ONLY the CONFIG values — nothing else needs editing
-  3. Set feature flags to true/false based on what the site uses
-  4. Save the file as legal.html in the client's site folder
-  5. That's it. The script populates everything automatically.
-  ───────────────────────────────────────────────────────────────────
-  DEPLOYMENT CHECKLIST:
-  [ ] CONFIG values filled (business name, phone, URL, location, date)
-  [ ] Feature flags set correctly (analytics, payments, whatsapp, etc.)
-  [ ] File saved as legal.html in client site root
-  [ ] "Do Not Sell" link added to index.html footer (US-facing sites)
-  [ ] Tested in light mode and dark mode
-  [ ] All WhatsApp buttons open correctly with client number
-═══════════════════════════════════════════════════════════════════════
+  Verdesirs Consulting Inc. — Privacy Policy, Terms of Use and Accessibility (legal.html)
+  Static page: every word is real HTML. No script fills anything in, and the page has no JavaScript at all.
+  CSP is strict (no 'unsafe-inline'). The one inline <style> block is allowed by its sha256 hash.
+  ANY edit inside the <style> block means the style-src hash must be recomputed. Text edits elsewhere need no change.
+  Replaces the old config-driven template, privacy-policy.html and terms-of-service.html (those two are now redirects here).
+  Not legal advice. A Saint Lucia attorney should review this page.
 -->
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'none';
+                 style-src 'self' 'sha256-MQKuGJyyNrIqIeiB8qgqWiDtWuC289TCpXB/EFCMJa0=' https://cdn.jsdelivr.net https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                 font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                 img-src 'self' data:;
+                 connect-src 'none';
+                 object-src 'none';
+                 base-uri 'self';
+                 form-action 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy"
+        content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+  <meta name="theme-color" content="#0d1b2e">
 
-<!-- ══ META ═══════════════════════════════════════════ -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy &amp; Terms | Verdesirs Consulting Inc.</title>
+  <meta name="description" content="How Verdesirs Consulting Inc., a construction company in Gros Islet, Saint Lucia, handles your information, plus the terms for using this website.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.verdesirsconsultinginc.com/legal.html">
 
-<!-- ══ SECURITY HEADERS (security.txt Section 1 — mandatory) ══ -->
-<meta http-equiv="Content-Security-Policy"
-      content="default-src 'self';
-               script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;
-               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
-               font-src https://fonts.gstatic.com https://cdn.jsdelivr.net;
-               img-src 'self' data: https:;
-               connect-src 'self';
-               object-src 'none';
-               base-uri 'self';
-               form-action 'self';">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Permissions-Policy"
-      content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
-<meta name="theme-color" content="#0d1b2e">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.verdesirsconsultinginc.com/legal.html">
+  <meta property="og:title" content="Privacy Policy &amp; Terms | Verdesirs Consulting Inc.">
+  <meta property="og:description" content="How Verdesirs Consulting Inc. handles your information, plus the terms for using this website.">
+  <meta property="og:image" content="https://www.verdesirsconsultinginc.com/images/verdesirs-og-image.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Verdesirs Consulting Inc. — Construction Company in Saint Lucia">
+  <meta property="og:locale" content="en_LC">
+  <meta property="og:site_name" content="Verdesirs Consulting Inc.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy &amp; Terms | Verdesirs Consulting Inc.">
+  <meta name="twitter:description" content="How Verdesirs Consulting Inc. handles your information, plus the terms for using this website.">
+  <meta name="twitter:image" content="https://www.verdesirsconsultinginc.com/images/verdesirs-og-image.webp">
 
-<title id="page-title">Privacy Policy & Terms of Service</title>
-<meta name="description" id="page-desc" content="Privacy Policy and Terms of Service. Full international compliance covering GDPR, CCPA, and Caribbean data protection laws.">
-<meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-<!-- ══ FAVICON ════════════════════════════════════════ -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+  <!-- Bootstrap 5.3.3 CSS — same file and SRI hash as index.html -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <!-- Google Fonts: plain stylesheet (the print/onload trick needs an inline handler, which this CSP blocks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6.5.1 — same file and SRI hash as index.html -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
 
-<!-- ══ BOOTSTRAP + ICONS ══════════════════════════════ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-      rel="stylesheet"
-      integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+"
-      crossorigin="anonymous">
-
-<!-- ══ GOOGLE FONTS ═══════════════════════════════════ -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<!-- ══ MAIN SITE STYLESHEET ═══════════════════════════ -->
-
-<style>
-:root {
-    --navy: #0d1b3e;
-    --navy-mid: #162650;
-    --navy-light: #1e3368;
-    --gold: #c9a84c;
-    --gold-light: #e8c96e;
-    --gold-on-light: #7d611f;   /* WCAG AA-safe (5.8:1 on white, 5.3:1 on off-white) — use for gold text on light backgrounds. Original --gold (2.29:1 on white) fails AA and must stay reserved for dark/navy backgrounds only. */
-    --white: #ffffff;
-    --off-white: #f7f5f0;
-    --concrete: #e8e6e1;
-    --text-dark: #0d1b3e;
-    --text-mid: #4a5568;
-    --wa-green: #25D366;        /* Keep for icon/border/navy-background contexts — passes 8.5:1 there. Do NOT use for white text on this color as a background; that combo fails WCAG AA (1.98:1). */
-    --wa-green-dark: #1da851;
-    --wa-green-cta: #0F7A3A;    /* WCAG AA-safe for white text ON this as a background at real button text sizes (5.4:1). Use for solid-fill CTA buttons only (.nav-cta, .btn-wa). */
-    --wa-green-cta-dark: #0c6b32; /* hover state for the above */
+  <!-- Secondary page: WebPage + BreadcrumbList only (full GeneralContractor schema lives on index.html) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.verdesirsconsultinginc.com/legal.html",
+        "url": "https://www.verdesirsconsultinginc.com/legal.html",
+        "name": "Privacy Policy & Terms | Verdesirs Consulting Inc.",
+        "description": "How Verdesirs Consulting Inc. handles your information, plus the terms for using this website.",
+        "inLanguage": "en",
+        "dateModified": "2026-10-26",
+        "publisher": { "@type": "GeneralContractor", "name": "Verdesirs Consulting Inc.", "url": "https://www.verdesirsconsultinginc.com" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.verdesirsconsultinginc.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy Policy & Terms", "item": "https://www.verdesirsconsultinginc.com/legal.html" }
+        ]
+      }
+    ]
   }
+  </script>
 
-/* ===================================================
-   LEGAL PAGE STYLES
-   =================================================== */
-/* ── GLOBAL ───────────────────────────────────────── */
-html, body {
-  overflow-x: hidden;
-  max-width: 100%;
-  font-family: 'DM Sans', sans-serif;
-  background: #f8f6f0;
-  color: #0d1b2e;
-}
-*, *::before, *::after { box-sizing: border-box; }
+  <style>
+    /* Verdesirs Consulting Inc. — legal page. Brand tokens copied from index.html */
+    :root {
+      --navy: #0d1b3e;
+      --navy-deep: #080f20;
+      --gold: #c9a84c;
+      --gold-on-light: #7d611f;
+      --off-white: #f7f5f0;
+      --concrete: #e8e6e1;
+      --text-dark: #0d1b3e;
+      --text-mid: #4a5568;
+      --wa-green: #25D366;
+      --wa-green-cta: #0F7A3A;
+      --radius: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body {
+      margin: 0; background: var(--off-white); color: var(--text-dark);
+      font-family: 'Barlow', system-ui, sans-serif; font-size: 1.02rem; line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--navy); line-height: 1.2; }
+    a { color: var(--gold-on-light); text-underline-offset: 3px; }
+    a:hover { color: var(--navy); }
 
-/* ── ACCESSIBILITY BASE (WCAG 2.1 AA) ────────────── */
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 1rem;
-  background: var(--navy, #0d1b2e);
-  color: #fff;
-  padding: 0.5rem 1rem;
-  border-radius: 0 0 4px 4px;
-  z-index: 9999;
-  font-weight: 600;
-  text-decoration: none;
-  transition: top 0.2s;
-}
-.skip-link:focus { top: 0; }
-*:focus-visible {
-  outline: 3px solid var(--gold, #c9a84c);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-*:focus:not(:focus-visible) { outline: none; }
+    /* Fallbacks so the page stays usable if the Bootstrap CDN ever fails */
+    .container { width: 100%; max-width: 1140px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+    .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 
-/* ── JURISDICTION BADGE STRIP ─────────────────────── */
-.jurisdiction-strip {
-  background: var(--navy, #0d1b2e);
-  padding: .6rem 0;
-  text-align: center;
-  font-size: .72rem;
-  letter-spacing: .04em;
-  color: rgba(255,255,255,.65);
-}
-.jurisdiction-strip .j-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 20px;
-  padding: .2rem .7rem;
-  margin: .2rem .3rem;
-  font-weight: 600;
-  font-size: .68rem;
-  color: #fff;
-}
-.jurisdiction-strip .j-badge i { color: var(--gold, #c9a84c); }
+    *:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 3px; }
+    .site-head *:focus-visible, footer *:focus-visible, .summary *:focus-visible, .wa-float:focus-visible { outline-color: var(--gold); }
+    *:focus:not(:focus-visible) { outline: none; }
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem; z-index: 10000;
+      background: var(--navy); color: #fff; padding: .5rem 1rem;
+      border-radius: 0 0 6px 6px; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; color: #fff; }
 
-/* ── LEGAL HERO ───────────────────────────────────── */
-.legal-hero {
-  padding: 6rem 0 3.5rem;
-  background: var(--bg, #f8f6f0);
-  border-bottom: 1px solid var(--border, rgba(0,0,0,.07));
-  text-align: center;
-}
-.legal-hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.9rem, 5vw, 2.9rem);
-  font-weight: 900;
-  color: var(--heading, #0d1b2e);
-  margin-bottom: .5rem;
-}
-[data-theme="dark"] .legal-hero h1 { color: #f0ece3; }
-.legal-meta {
-  font-size: .8rem;
-  opacity: .55;
-  margin-top: .75rem;
-}
-.legal-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  margin: .2rem .6rem;
-}
-.compliance-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
-  margin-top: 1.25rem;
-}
-.cpill {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: .3rem .85rem;
-  border-radius: 20px;
-  border: 1px solid;
-}
-.cpill-gold  { background: rgba(201,168,76,.12);  border-color: rgba(201,168,76,.35);  color: var(--gold,#c9a84c); }
-.cpill-blue  { background: rgba(26,110,181,.1);   border-color: rgba(26,110,181,.3);   color: var(--blue,#1a6eb5); }
-.cpill-green { background: rgba(25,135,84,.1);    border-color: rgba(25,135,84,.3);    color: #198754; }
+    /* Header */
+    .site-head { position: sticky; top: 0; z-index: 1000; background: var(--navy); box-shadow: 0 2px 16px rgba(0,0,0,.25); }
+    .site-head .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .brand img { border-radius: 50%; border: 1px solid var(--gold); }
+    .brand-name { font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 800; letter-spacing: .12em; color: #fff; font-size: 1.05rem; line-height: 1.1; }
+    .brand-name span { display: block; font-weight: 600; letter-spacing: .18em; font-size: .68rem; color: var(--gold); }
+    .back-link { color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; padding: .4rem .2rem; }
+    .back-link:hover { color: var(--gold); }
 
-/* ── LEGAL CONTENT ────────────────────────────────── */
-.legal-content { padding: 3.5rem 0 5rem; }
+    /* Intro */
+    .intro { padding: 3rem 0 1.25rem; }
+    .intro h1 { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 700; margin: 0 0 .4rem; }
+    .intro .updated { color: var(--text-mid); margin: 0; }
 
-.legal-card {
-  background: var(--card-bg, #fff);
-  border: 1px solid var(--border, rgba(0,0,0,.07));
-  border-radius: 20px;
-  padding: 2.25rem 2.25rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 16px rgba(0,0,0,.05);
-}
-@media (max-width: 576px) { .legal-card { padding: 1.5rem 1.1rem; } }
+    /* Plain-words summary */
+    .summary { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 1.6rem 1.6rem 1.2rem; border-top: 4px solid var(--gold); margin-bottom: 2rem; }
+    .summary h2 { color: #fff; font-size: 1.55rem; margin: 0 0 .7rem; }
+    .summary ul { margin: 0; padding-left: 1.2rem; }
+    .summary li { margin-bottom: .45rem; }
 
-.legal-card-icon {
-  width: 44px; height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold,#c9a84c), var(--blue,#1a6eb5));
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 1.1rem; margin-bottom: 1rem;
-}
-.legal-card h2,
-.legal-disclaimer-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--heading, #0d1b2e);
-  margin-bottom: .25rem;
-}
-[data-theme="dark"] .legal-card h2 { color: #f0ece3; }
+    .legal-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-bottom: 4rem; }
+    @media (min-width: 992px) {
+      .legal-layout { grid-template-columns: 230px minmax(0, 1fr); }
+      .toc { position: sticky; top: 6rem; align-self: start; }
+    }
+    .toc { background: #fff; border: 1px solid var(--concrete); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+    .toc h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+    .toc ol { margin: 0; padding-left: 1.2rem; font-size: .95rem; }
+    .toc li { margin-bottom: .3rem; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
 
-/* Jurisdiction flag on headings */
-.legal-card h2 .j-flag {
-  font-size: .65rem;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  padding: .18rem .6rem;
-  border-radius: 10px;
-  margin-left: .5rem;
-  vertical-align: middle;
-}
-.flag-eu   { background: rgba(26,110,181,.12);  color: var(--blue,#1a6eb5); border: 1px solid rgba(26,110,181,.25); }
-.flag-us   { background: rgba(25,135,84,.1);    color: #198754;             border: 1px solid rgba(25,135,84,.25); }
-.flag-carib{ background: rgba(201,168,76,.12);  color: var(--gold,#c9a84c); border: 1px solid rgba(201,168,76,.25); }
-.flag-all  { background: rgba(0,0,0,.05);       color: #555;                border: 1px solid rgba(0,0,0,.1); }
+    .doc { min-width: 0; max-width: 46rem; }
+    .doc > section { margin-bottom: 2.75rem; }
+    .doc h2 { font-size: 2rem; font-weight: 700; margin: 0 0 1rem; padding-bottom: .4rem; border-bottom: 2px solid var(--gold); }
+    .doc h3 { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 .4rem; }
+    .doc .muted { color: var(--text-mid); }
+    .note { background: #fff; border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.2rem; margin: 1rem 0; }
+    .note p:last-child { margin-bottom: 0; }
 
-.legal-card h3 {
-  font-size: .85rem;
-  font-weight: 700;
-  color: var(--gold, #c9a84c);
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  margin: 1.5rem 0 .5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border, rgba(0,0,0,.06));
-}
-.legal-card h3:first-of-type { margin-top: 1rem; padding-top: 0; border-top: none; }
-.legal-card p  { font-size: .88rem; line-height: 1.82; opacity: .8; margin-bottom: .75rem; }
-.legal-card ul { padding-left: 1.25rem; margin-bottom: .75rem; }
-.legal-card ul li { font-size: .86rem; line-height: 1.82; opacity: .8; margin-bottom: .2rem; }
-.legal-card ul li::marker { color: var(--gold, #c9a84c); }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--concrete); border-radius: var(--radius); background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; vertical-align: top; padding: .7rem .9rem; border-bottom: 1px solid var(--concrete); }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    td a { overflow-wrap: anywhere; }
 
-/* ── TABLES ───────────────────────────────────────── */
-.data-table { width: 100%; border-collapse: collapse; font-size: .81rem; margin: 1rem 0; overflow-x: auto; display: block; }
-.data-table thead { display: table-header-group; }
-.data-table th {
-  background: linear-gradient(135deg, var(--gold,#c9a84c), var(--blue,#1a6eb5));
-  color: #fff; padding: .6rem .9rem; text-align: left;
-  font-weight: 600; font-size: .75rem; letter-spacing: .04em; white-space: nowrap;
-}
-.data-table th:first-child { border-radius: 8px 0 0 0; }
-.data-table th:last-child  { border-radius: 0 8px 0 0; }
-.data-table td { padding: .55rem .9rem; border-bottom: 1px solid var(--border, rgba(0,0,0,.07)); line-height: 1.55; vertical-align: top; }
-.data-table tr:last-child td { border-bottom: none; }
-.data-table tr:nth-child(even) td { background: rgba(0,0,0,.02); }
-[data-theme="dark"] .data-table tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+    .contact-list { list-style: none; padding: 0; margin: 1rem 0; }
+    .contact-list li { padding: .6rem 0; border-bottom: 1px solid var(--concrete); overflow-wrap: anywhere; }
+    .contact-list li:last-child { border-bottom: 0; }
+    .contact-list strong { display: block; }
 
-/* ── HIGHLIGHT BOXES ──────────────────────────────── */
-.legal-highlight {
-  background: rgba(201,168,76,.08);
-  border-left: 3px solid var(--gold, #c9a84c);
-  border-radius: 0 8px 8px 0;
-  padding: .85rem 1.1rem;
-  margin: 1rem 0;
-  font-size: .84rem;
-  line-height: 1.75;
-}
-.legal-highlight-blue {
-  background: rgba(26,110,181,.07);
-  border-left: 3px solid var(--blue, #1a6eb5);
-  border-radius: 0 8px 8px 0;
-  padding: .85rem 1.1rem;
-  margin: 1rem 0;
-  font-size: .84rem;
-  line-height: 1.75;
-}
-.legal-highlight-green {
-  background: rgba(25,135,84,.07);
-  border-left: 3px solid #198754;
-  border-radius: 0 8px 8px 0;
-  padding: .85rem 1.1rem;
-  margin: 1rem 0;
-  font-size: .84rem;
-  line-height: 1.75;
-}
+    /* Footer — same background as index.html, with passing contrast */
+    footer { background: var(--navy-deep); color: rgba(255,255,255,.72); padding: 2rem 0; font-size: .9rem; }
+    footer .container { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: center; }
+    footer a { color: var(--gold); }
+    footer a:hover { color: #fff; }
+    .ft-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 
-/* ── RIGHTS GRID ──────────────────────────────────── */
-.rights-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: .85rem;
-  margin: 1rem 0;
-}
-.right-item {
-  background: var(--bg-alt, rgba(0,0,0,.02));
-  border-radius: 10px;
-  padding: .85rem 1rem;
-  font-size: .81rem;
-  line-height: 1.55;
-  border: 1px solid var(--border, rgba(0,0,0,.06));
-}
-[data-theme="dark"] .right-item { background: rgba(255,255,255,.04); }
-.right-item i { color: var(--gold,#c9a84c); font-size: 1rem; display: block; margin-bottom: .3rem; }
-.right-item strong { display: block; margin-bottom: .2rem; font-size: .82rem; color: var(--heading,#111); }
-[data-theme="dark"] .right-item strong { color: #f0ece3; }
-.right-item .j-tag {
-  font-size: .6rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .06em; opacity: .55; margin-top: .3rem; display: block;
-}
+    /* Floating WhatsApp */
+    .wa-float { position: fixed; bottom: 22px; right: 18px; z-index: 999; width: 56px; height: 56px; border-radius: 50%; background: var(--wa-green); color: #fff; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.45); }
+    .wa-float:hover { color: #fff; }
 
-/* ── CCPA OPT-OUT BOX ─────────────────────────────── */
-.optout-box {
-  background: rgba(25,135,84,.06);
-  border: 1.5px solid rgba(25,135,84,.2);
-  border-radius: 14px;
-  padding: 1.5rem;
-  margin: 1.25rem 0;
-  text-align: center;
-}
-.optout-box h3 {
-  font-size: .95rem;
-  font-weight: 700;
-  color: var(--heading, #111);
-  margin-bottom: .4rem;
-}
-[data-theme="dark"] .optout-box h3 { color: #f0ece3; }
-.optout-box p { font-size: .82rem; opacity: .75; margin-bottom: .85rem; }
-.optout-box .optout-answer {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  background: #198754;
-  color: #fff;
-  font-size: .8rem;
-  font-weight: 700;
-  padding: .55rem 1.4rem;
-  border-radius: 50px;
-}
-
-/* ── STICKY TOC ───────────────────────────────────── */
-.legal-toc {
-  position: sticky;
-  top: 5rem;
-  background: var(--card-bg, #fff);
-  border: 1px solid var(--border, rgba(0,0,0,.07));
-  border-radius: 16px;
-  padding: 1.4rem;
-  box-shadow: 0 2px 16px rgba(0,0,0,.05);
-  max-height: calc(100vh - 7rem);
-  overflow-y: auto;
-}
-.legal-toc h6 {
-  font-size: .72rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .08em; color: var(--gold,#c9a84c); margin-bottom: 1rem;
-}
-.toc-section { font-size: .65rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .08em; opacity: .45; margin: .85rem 0 .3rem; padding-left: .5rem; }
-.toc-link {
-  display: flex; align-items: center; gap: .45rem;
-  font-size: .78rem; color: var(--text,#333); text-decoration: none;
-  padding: .3rem .5rem; border-radius: 6px; margin-bottom: .1rem;
-  transition: background .2s, color .2s; opacity: .72; line-height: 1.3;
-}
-.toc-link:hover { background: rgba(201,168,76,.1); color: var(--gold,#c9a84c); opacity: 1; }
-.toc-link i { font-size: .65rem; color: var(--gold,#c9a84c); flex-shrink: 0; }
-[data-theme="dark"] .toc-link { color: #ccc; }
-
-/* ── CONTACT CARD ─────────────────────────────────── */
-.contact-card {
-  background: linear-gradient(135deg, var(--gold,#c9a84c) 0%, var(--blue,#1a6eb5) 100%);
-  border-radius: 16px; padding: 2rem; color: #fff; text-align: center; margin-top: 1.5rem;
-}
-.contact-card h4 { font-family: 'Playfair Display', serif; margin-bottom: .4rem; }
-.contact-card p  { opacity: .88; font-size: .87rem; margin-bottom: 1rem; }
-.contact-card a  {
-  display: inline-flex; align-items: center; gap: .5rem;
-  background: #fff; color: #1a1a1a;
-  padding: .6rem 1.4rem; border-radius: 50px;
-  font-weight: 700; font-size: .85rem; text-decoration: none;
-  transition: transform .2s;
-}
-.contact-card a:hover { transform: scale(1.04); }
-
-/* ── WHATSAPP FLOAT ───────────────────────────────── */
-.wa-float {
-  position: fixed !important; bottom: 1.5rem !important; right: 1.5rem !important;
-  left: auto !important; z-index: 9999 !important;
-  width: 56px !important; height: 56px !important;
-  background: #25D366 !important; color: #fff !important;
-  border-radius: 50% !important; display: flex !important;
-  align-items: center !important; justify-content: center !important;
-  font-size: 1.6rem !important; box-shadow: 0 4px 20px rgba(37,211,102,.45) !important;
-  text-decoration: none !important; transition: transform .2s, box-shadow .2s !important;
-  transform: translateZ(0) !important;
-}
-.wa-float:hover { transform: scale(1.08) translateZ(0) !important; color: #fff !important; }
-
+    @media (max-width: 575px) {
+      .back-link .long { display: none; }
+      .doc h2 { font-size: 1.7rem; }
+      .summary { padding: 1.3rem 1.1rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<main id="main-content" role="main">
-
-  <section id="legal-disclaimer" class="m-3 legal-card">
-  <p class="legal-disclaimer-title" role="heading" aria-level="2">Legal Disclaimer</p>
-  <p>
-    This document is provided as a general compliance template and is intended for informational purposes only. 
-    It does not constitute legal advice and should not be relied upon as such. 
-    <span class="jl-biz"></span> is responsible for ensuring that its operations comply with all applicable laws and regulations 
-    in the jurisdictions in which it operates. For specific legal advice, consult a qualified attorney.
-  </p>
-</section>
-
-<!-- ══ JURISDICTION STRIP ══════════════════════════════ -->
-<div class="jurisdiction-strip">
-  <span class="j-badge"><i class="bi bi-shield-check" aria-hidden="true"></i> GDPR Aligned</span>
-  <span class="j-badge"><i class="bi bi-shield-check" aria-hidden="true"></i> CCPA / CPRA Aligned</span>
-  <span class="j-badge"><i class="bi bi-shield-check" aria-hidden="true"></i> Caribbean Law Aligned</span>
-  <span class="j-badge"><i class="bi bi-shield-check" aria-hidden="true"></i> US State Laws Covered</span>
-  <p style="font-size: 0.9em; opacity: 0.8;">
-  These standards are referenced as part of our commitment to best practices. This website is designed to align 
-  with applicable legal frameworks but is not formally certified by regulatory authorities.
-</p>
-</div>
-
-<!-- ══ NAVBAR ══════════════════════════════════════════ -->
-<nav class="navbar navbar-expand-lg" id="mainNav">
-  <div class="container">
-   <a class="navbar-brand" href="index.html">
-  <img src="images/verdesirs-logo-hd.webp"
-       alt="Business Logo"
-       id="jl-logo-img"
-       width="80" height="80"
-       loading="eager" decoding="sync"
-       onerror="this.style.display='none'"
-       class="rounded-pill img-fluid shadow mx-auto brand-logo">
-  <div>
-    <span style="font-weight:700;font-size:1rem;" class="jl-biz"></span>
-  </div>
-</a>
-    <div class="d-flex align-items-center gap-2 ms-auto d-lg-none">
-      <button class="theme-toggle" id="themeToggleMob" aria-label="Toggle theme">
-        <i id="themeIconMob" class="bi bi-sun-fill"></i>
-      </button>
+  <header class="site-head" role="banner">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Verdesirs Consulting Inc. home page">
+        <img src="images/verdesirs-logo-hd.webp" alt="" width="40" height="40" loading="eager" decoding="async">
+        <span class="brand-name">VERDESIRS <span>Consulting Inc.</span></span>
+      </a>
+      <a class="back-link" href="/"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back<span class="long"> to home</span></a>
     </div>
-    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-      <ul class="navbar-nav align-items-lg-center gap-lg-1 mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="index.html">← Back to Website</a></li>
-        <li class="nav-item ms-lg-2">
-          <button class="theme-toggle d-none d-lg-flex" id="themeToggle" aria-label="Toggle theme">
-            <i id="themeIcon" class="bi bi-sun-fill"></i>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+  </header>
 
-<!-- ══ HERO ════════════════════════════════════════════ -->
-<div class="legal-hero">
-  <div class="container">
-    <span class="section-label">Legal</span>
-    <h1>Privacy Policy &amp; Terms of Service</h1>
-    <div class="divider" style="margin:.75rem auto;"></div>
-    <div class="legal-meta">
-      <span><i class="bi bi-calendar3" aria-hidden="true"></i> Last updated: <span class="jl-date"></span></span>
-      <span><i class="bi bi-globe2" aria-hidden="true"></i> <span class="jl-url"></span></span>
-      <span><i class="bi bi-geo-alt" aria-hidden="true"></i> <span class="jl-location"></span></span>
-    </div>
-    <div class="compliance-pills">
-      <span id="pill-gdpr"   class="cpill cpill-blue"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> EU GDPR</span>
-      <span id="pill-ccpa"   class="cpill cpill-green"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> US CCPA / CPRA</span>
-      <span id="pill-states" class="cpill cpill-green"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> US State Privacy Laws</span>
-      <span                  class="cpill cpill-gold"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Caribbean Data Protection</span>
-      <span                  class="cpill cpill-blue"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> COPPA</span>
-      <span                  class="cpill cpill-green"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> CAN-SPAM</span>
-    </div>
-    <p class="text-m mx-auto mt-3" style="max-width:540px;opacity:.7;">
-      This policy is written in plain language. No jargon designed to confuse. We tell you exactly what data we collect, why, what your rights are, and how to exercise them — wherever in the world you are visiting from.
-    </p>
-<p>
-  You may exercise your data protection rights by contacting us via WhatsApp using the link provided on this website 
-  or by email at <span class="jl-email"></span>. Requests will be handled in accordance with applicable data protection laws.
-</p>
-    <p>
-  This Privacy Policy reflects the current configuration of this website at the time of publication. 
-  If features such as contact forms, user accounts, analytics tools, payment systems, or third-party integrations 
-  are added, removed, or modified, this policy must be updated accordingly to remain accurate and compliant.
-</p>
-  </div>
-</div>
+  <main id="main-content" role="main">
+    <div class="container">
 
-<!-- ══ LEGAL CONTENT ═══════════════════════════════════ -->
-<section class="legal-content">
-  <div class="container">
-    <div class="row g-4">
-
-      <!-- Sticky TOC -->
-      <div class="col-lg-3 d-none d-lg-block">
-        <nav class="legal-toc" aria-label="Table of contents">
-          <h2 class="toc-heading"><i class="bi bi-list-ul me-1" aria-hidden="true"></i> Contents</h2>
-
-          <div class="toc-section">General</div>
-          <a href="#who-we-are"       class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 1. Who We Are</a>
-          <a href="#data-collected"   class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 2. Data We Collect</a>
-          <a href="#why-we-collect"   class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 3. Why We Collect It</a>
-          <a href="#legal-basis"      class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 4. Legal Basis</a>
-          <a href="#cookies"          class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 5. Cookies</a>
-          <a href="#third-parties"    class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 6. Third Parties</a>
-          <a href="#international"    class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 7. International Transfers</a>
-
-          <div class="toc-section">Your Rights</div>
-          <a href="#gdpr-rights"      class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 8. EU / GDPR Rights</a>
-          <a href="#ccpa-rights"      class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 9. US / CCPA Rights</a>
-          <a href="#us-state-rights"  class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 10. US State Laws</a>
-          <a href="#carib-rights"     class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 11. Caribbean Rights</a>
-
-          <div class="toc-section">Compliance</div>
-          <a href="#coppa"            class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 12. Children (COPPA)</a>
-          <a href="#canspam"          class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 13. Email (CAN-SPAM)</a>
-          <a href="#accessibility"    class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 14. Accessibility</a>
-          <a href="#retention"        class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 15. Data Retention</a>
-          <a href="#security"         class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 16. Security</a>
-
-          <div class="toc-section">Terms</div>
-          <a href="#terms"            class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 17. Terms of Service</a>
-          <a href="#changes"          class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 18. Policy Changes</a>
-          <a href="#contact"          class="toc-link"><i class="bi bi-chevron-right" aria-hidden="true"></i> 19. Contact Us</a>
-        </div>
+      <div class="intro">
+        <h1>Privacy Policy &amp; Terms</h1>
+        <p class="updated">Last updated: 26 October 2026</p>
       </div>
 
-      <!-- Main Content -->
-      <div class="col-lg-9">
+      <div class="summary" role="note" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">The short version</h2>
+        <ul>
+          <li>This website does not track you. No analytics, no advertising tools, no cookies.</li>
+          <li>We only receive your information when you choose to contact us by WhatsApp, phone, email or Instagram.</li>
+          <li>We never sell or rent your information.</li>
+          <li>Prices and the terms of any construction job are set in your written quote and agreement, not on this website.</li>
+        </ul>
+      </div>
 
-        <!-- ─── 1. WHO WE ARE ─────────────────────── -->
-        <div class="legal-card" id="who-we-are">
-          <div class="legal-card-icon"><i class="bi bi-building" aria-hidden="true"></i></div>
-          <h2>1. Who We Are <span class="j-flag flag-all">All Regions</span></h2>
-          <p>This website is owned and operated by <strong><span class="jl-biz"></span></strong>, a business based in <strong><span class="jl-location"></span></strong>. We are the data controller for all personal data collected through this website.</p>
-          <p>This website was designed and built by <strong>jamaLinks</strong> as a service provider acting as data processor on behalf of <span class="jl-biz"></span>. jamaLinks does not control or own this website's data — <span class="jl-biz"></span> is the responsible party.</p>
-          <div class="legal-highlight">
-            <strong><span class="jl-biz"></span></strong><br>
-            📍 Based in Gros Islet, St. Lucia<br>
-            📱 <a href="https://wa.me/JL_WA_NUM" style="color:var(--gold,#c9a84c)">WhatsApp: <span class="jl-phone"></span></a><br>
-            <span class="jl-email-line"></span><br>
-            🌐 <span class="jl-url"></span>
-          </div>
-          <p>For EU residents: if you require a Data Protection Representative contact, please reach us at the above details. For businesses generating significant EU revenue, a formal EU representative may be required under GDPR Article 27 — consult a local legal adviser if this applies to you.</p>
-        </div>
+      <div class="legal-layout">
 
-        <!-- ─── 2. DATA COLLECTED ──────────────────── -->
-        <div class="legal-card" id="data-collected">
-          <div class="legal-card-icon"><i class="bi bi-database" aria-hidden="true"></i></div>
-          <h2>2. What Data We Collect <span class="j-flag flag-all">All Regions</span></h2>
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#terms">Terms of Use</a></li>
+            <li><a href="#accessibility">Accessibility</a></li>
+            <li><a href="#contact">Contact us</a></li>
+          </ol>
+        </nav>
 
-          <h3>Automatically Collected Data</h3>
-          <div class="legal-highlight-green">
-            <i class="bi bi-x-circle-fill me-2" style="color:#198754;" aria-hidden="true"></i>
-            <strong>This website does not automatically collect analytics data about your visit.</strong>
-            No page-visit tracking, device fingerprinting, referral tracking, location tracking, or
-            button-interaction tracking occurs. The only data ever received is what you choose to
-            share directly with us via WhatsApp.
-          </div>
+        <div class="doc">
 
-          <h3>Data You Provide Voluntarily</h3>
-          <p>This website does not include a registration form, account system, or newsletter signup. The only voluntary data exchange occurs when you tap a WhatsApp button — at which point you leave this website and enter WhatsApp's platform, governed by WhatsApp's own Privacy Policy. Any personal information you share via WhatsApp (your name, phone number, order details) is processed by WhatsApp and by <span class="jl-biz"></span> solely to fulfil your request.</p>
+          <!-- ================= PRIVACY ================= -->
+          <section id="privacy" aria-labelledby="privacy-heading">
+            <h2 id="privacy-heading">Privacy Policy</h2>
 
-          <h3>Data We Do NOT Collect</h3>
-          <ul>
-            <li>Your full name, email address, or mailing address (unless shared by you in WhatsApp)</li>
-            <li>Precise GPS or physical location</li>
-            <li>Payment card details (this website does not process payments of any kind)</li>
-            <li>Sensitive personal data: health information, racial or ethnic origin, religious beliefs, political opinions, sexual orientation, or biometric data</li>
-            <li>Social Security Numbers or government-issued identifiers</li>
-            <li>Data from minors under 13 (see Section 12)</li>
-          </ul>
+            <h3>Who we are</h3>
+            <p>Verdesirs Consulting Inc. is a construction company based in Gros Islet, Saint Lucia. We provide residential construction, renovations and project management across Saint Lucia, for clients living on the island and abroad. In this policy, "we", "us" and "our" mean Verdesirs Consulting Inc. "You" means anyone who visits this website or contacts us through it.</p>
 
-          <h3>Do We Sell Personal Data?</h3>
-          <div class="legal-highlight-green">
-            <i class="bi bi-x-circle-fill me-2" style="color:#198754;" aria-hidden="true"></i>
-            <strong>No. We do not sell, rent, trade, or share personal data with third parties for their commercial purposes.</strong> This applies to all visitors regardless of location — including California residents under CCPA and Colorado residents under CPA.
-          </div>
-        </div>
+            <h3>Information you choose to give us</h3>
+            <p>This website has no forms and no accounts. We only receive information about you when you contact us yourself, for example to ask for a quote. Depending on how you reach us, this can include:</p>
+            <ul>
+              <li><strong>WhatsApp:</strong> your name, phone number, profile picture and anything you write or send in the chat.</li>
+              <li><strong>Phone calls:</strong> your phone number and what you tell us.</li>
+              <li><strong>Email:</strong> your email address, name and message.</li>
+              <li><strong>Instagram:</strong> your username and any messages you send to @verdesirs_consulting_inc.</li>
+            </ul>
+            <p>To quote for and carry out a project, we may also ask for details such as the property location, plans and drawings, photos of the site, your budget and your preferred timeline.</p>
 
-        <!-- ─── 3. WHY WE COLLECT ──────────────────── -->
-        <div class="legal-card" id="why-we-collect">
-          <div class="legal-card-icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></div>
-          <h2>3. Why We Collect It <span class="j-flag flag-all">All Regions</span></h2>
-          <table class="data-table">
-            <thead>
-              <tr><th>Purpose</th><th>Data Used</th><th>Applies To</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Fulfil orders placed via WhatsApp</td><td>Data shared by you in WhatsApp</td><td>Ordering customers</td></tr>
-              <tr><td>Comply with legal obligations</td><td>Minimal records as required by law</td><td>All</td></tr>
-            </tbody>
-          </table>
-        </div>
+            <h3>Information collected automatically</h3>
+            <p>We do not use analytics, tracking pixels, advertising tools or social media trackers on this website. We cannot see who visits it.</p>
+            <p>Like every website, some technical information is handled by the companies that deliver the site to your screen. When your browser loads a page, it shares your IP address and basic browser details with:</p>
+            <ul>
+              <li>GitHub Pages, which hosts this website and keeps short-term technical logs for security.</li>
+              <li>jsDelivr, cdnjs (Cloudflare) and Google Fonts, which supply the page's layout styles, icons and fonts.</li>
+            </ul>
+            <p>We do not receive or control those logs. Each company handles them under its own privacy policy, listed below.</p>
 
-        <!-- ─── 4. LEGAL BASIS ─────────────────────── -->
-        <div class="legal-card" id="legal-basis">
-          <div class="legal-card-icon"><i class="bi bi-journal-check" aria-hidden="true"></i></div>
-          <h2>4. Legal Basis for Processing <span class="j-flag flag-eu">EU / GDPR</span></h2>
-          <p>Under GDPR Article 6, we process personal data only where a lawful basis exists. Our bases are:</p>
-          <table class="data-table">
-            <thead>
-              <tr><th>Processing Activity</th><th>Legal Basis (GDPR Article 6)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Improving website performance</td><td><strong>Art. 6(1)(f)</strong> — Legitimate interests (we have assessed these do not override your rights)</td></tr>
-              <tr><td>Processing your order via WhatsApp</td><td><strong>Art. 6(1)(b)</strong> — Performance of a contract or pre-contractual steps at your request</td></tr>
-              <tr><td>Compliance with legal obligations</td><td><strong>Art. 6(1)(c)</strong> — Legal obligation</td></tr>
-            </tbody>
-          </table>
-          <div class="legal-highlight-blue">
-            <i class="bi bi-info-circle-fill me-2" style="color:var(--blue,#1a6eb5);" aria-hidden="true"></i>
-            You may withdraw consent at any time by clearing your browser cookies. Withdrawal does not affect the lawfulness of processing carried out before withdrawal.
-          </div>
-        </div>
+            <h3>Cookies</h3>
+            <p>This website sets no cookies and stores nothing in your browser. That is why there is no cookie banner.</p>
 
-        <!-- ─── 5. COOKIES ─────────────────────────── -->
-        <div class="legal-card" id="cookies">
-          <div class="legal-card-icon"><i class="bi bi-cookie" aria-hidden="true"></i></div>
-          <h2>5. Cookies <span class="j-flag flag-eu">EU / GDPR</span> <span class="j-flag flag-us">US / CCPA</span></h2>
+            <h3>How we use your information</h3>
+            <ul>
+              <li>To reply to your questions and prepare quotes.</li>
+              <li>To arrange site visits.</li>
+              <li>To plan, manage and carry out your project, including updates and photos sent to you during the work.</li>
+              <li>To prepare permit and planning applications where we handle them for you.</li>
+              <li>To keep the business, tax and warranty records the law and good practice require.</li>
+            </ul>
+            <p>We do not use your information for advertising, and we do not add you to any mailing or broadcast list unless you ask us to.</p>
 
-          <h3>Essential Cookies — No Consent Required</h3>
-          <table class="data-table">
-            <thead><tr><th>Cookie Name</th><th>Purpose</th><th>Duration</th></tr></thead>
-            <tbody>
-              <tr><td><code>jama-theme</code></td><td>Stores your light/dark mode preference</td><td>Until cleared</td></tr>
-              <tr><td><code>cookie_consent</code></td><td>Records your consent decision so you are not asked repeatedly</td><td>12 months</td></tr>
-            </tbody>
-          </table>
+            <h3>Who we share it with</h3>
+            <p>We do not sell, rent or trade your personal information to anyone.</p>
+            <ul>
+              <li><strong>People working on your project:</strong> subcontractors, suppliers and professionals such as surveyors or architects, given only the details they need to do their part.</li>
+              <li><strong>Government authorities:</strong> for building permits, planning approvals and inspections connected to your project.</li>
+              <li><strong>When the law requires it,</strong> or when needed to protect someone's safety.</li>
+            </ul>
 
-          <h3>Analytics Cookies</h3>
-          <div class="legal-highlight-green">
-            <i class="bi bi-shield-check-fill me-2" style="color:#198754;" aria-hidden="true"></i>
-            <strong>This website does not use Google Analytics, Plausible, or any other analytics or tracking cookie.</strong>
-            No visitor behavior is tracked, measured, or recorded in any form. No analytics consent banner is
-            shown because none is required — nothing beyond the essential cookies listed above is ever set.
-          </div>
+            <h3>Project photos</h3>
+            <p>We photograph our work and share some photos on this website and on Instagram. We do not publish your name or your property's address with those photos without your permission. If a photo of your property appears on our website or Instagram and you want it removed, contact us and we will take it down.</p>
 
-          <h3>Managing Your Cookie Preferences</h3>
-          <p>You may control cookies at any time through your browser settings. For instructions on managing cookies in your specific browser, visit <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">allaboutcookies.org</a>.</p>
-        </div>
-
-        <!-- ─── 6. THIRD PARTIES ───────────────────── -->
-        <div class="legal-card" id="third-parties">
-          <div class="legal-card-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
-          <h2>6. Third-Party Services <span class="j-flag flag-all">All Regions</span></h2>
-          <p>We use the following external services. Each is governed by its own privacy policy, which we encourage you to review:</p>
-
-          <h3>Analytics or Tracking Services</h3>
-          <p>We do not use Google Analytics, Plausible, Meta Pixel, or any other analytics, tracking, or advertising service on this website. No third-party analytics provider receives any data about your visit.</p>
-
-          <h3>WhatsApp (Meta Platforms)</h3>
-          <p>This website contains links that open WhatsApp. Tapping these links takes you off this website. Any communication in WhatsApp — including your name, phone number, and message content — is governed by WhatsApp's Privacy Policy, not ours. We use WhatsApp solely to receive and fulfil orders. We do not export, store externally, or share WhatsApp data. Note that WhatsApp is owned by Meta Platforms Inc., a US company. Data shared in WhatsApp may be processed in the United States. </p>
-
-          <p>
-  By clicking the WhatsApp contact button, you will be redirected to WhatsApp, a service operated by Meta Platforms, Inc. 
-  WhatsApp and <span class="jl-biz"></span> act as independent data controllers. Any personal data you provide within WhatsApp 
-  is processed in accordance with WhatsApp’s Privacy Policy. <span class="jl-biz"></span> does not control how WhatsApp processes 
-  or stores your data once you leave this website.
-            <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">WhatsApp Privacy Policy →</a>
-</p>
-          <h3>Payment Processing</h3>
-          <p>This website does not process payments of any kind, and no payment processor (PayPal or otherwise) is integrated. Any commercial arrangement is agreed directly between you and <span class="jl-biz"></span> outside of this website, typically via WhatsApp.</p>
-
-          <h3>Google Fonts</h3>
-          <p>Typography on this website is served by Google Fonts. This may result in a request being logged by Google's servers. No personal data meaningful to this site's operations is shared. <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">Google Fonts Privacy →</a></p>
-
-          <h3>Bootstrap CDN (jsDelivr)</h3>
-          <p>This website loads the Bootstrap CSS framework from jsDelivr, a public CDN. jsDelivr may log your IP address when serving these files. <a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">jsDelivr Privacy Policy →</a></p>
-        </div>
-
-        <!-- ─── 7. INTERNATIONAL TRANSFERS ───────────── -->
-        <div class="legal-card" id="international">
-          <div class="legal-card-icon"><i class="bi bi-globe2" aria-hidden="true"></i></div>
-          <h2>7. International Data Transfers <span class="j-flag flag-eu">EU / GDPR</span></h2>
-          <p>Some of the third-party services we use may transfer data outside the European Economic Area (EEA). Where this occurs, we ensure appropriate safeguards are in place:</p>
-          <table class="data-table">
-            <thead><tr><th>Service</th><th>Transfer Destination</th><th>Safeguard</th></tr></thead>
-            <tbody>
-              <tr><td>WhatsApp / Meta</td><td>United States</td><td>SCCs + WhatsApp's own compliance framework</td></tr>
-            </tbody>
-          </table>
-          <p>If you are located in the EU and have concerns about international data transfers, you have the right to obtain a copy of the transfer mechanism in use by contacting us using the details in Section 19.</p>
-        </div>
-
-        <!-- ─── 8. GDPR RIGHTS ─────────────────────── -->
-        <div class="legal-card" id="gdpr-rights">
-          <div class="legal-card-icon"><i class="bi bi-eu" aria-hidden="true"></i></div>
-          <h2>8. Your Rights — EU Residents (GDPR) <span class="j-flag flag-eu">GDPR</span></h2>
-          <p>If you are located in the European Union or European Economic Area, you have the following rights under the General Data Protection Regulation:</p>
-          <div class="rights-grid">
-            <div class="right-item">
-              <i class="bi bi-eye" aria-hidden="true"></i>
-              <strong>Right of Access (Art. 15)</strong>
-              Request a copy of all personal data we hold about you.
-              <span class="j-tag">GDPR Art. 15</span>
+            <h3>Third-party services</h3>
+            <p>When you contact us or use this website, these services may handle your information. Each has its own privacy policy.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Third-party services table">
+              <table>
+                <caption class="visually-hidden">Third-party services used by this website</caption>
+                <thead>
+                  <tr><th scope="col">Service</th><th scope="col">What it is used for</th><th scope="col">Privacy policy</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>WhatsApp (Meta)</td><td>Messages and calls with our team</td><td><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                  <tr><td>Instagram (Meta)</td><td>Our public page and direct messages</td><td><a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer">Instagram privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                  <tr><td>Gmail (Google)</td><td>Receiving and replying to email</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                  <tr><td>GitHub Pages</td><td>Hosting this website</td><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                  <tr><td>Google Fonts</td><td>Fonts on this website</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                  <tr><td>jsDelivr</td><td>Page layout styles</td><td><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsDelivr privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                  <tr><td>cdnjs (Cloudflare)</td><td>Icons on this website</td><td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="right-item">
-              <i class="bi bi-pencil" aria-hidden="true"></i>
-              <strong>Right to Rectification (Art. 16)</strong>
-              Require correction of inaccurate personal data.
-              <span class="j-tag">GDPR Art. 16</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-trash3" aria-hidden="true"></i>
-              <strong>Right to Erasure (Art. 17)</strong>
-              Request deletion of your data ("right to be forgotten").
-              <span class="j-tag">GDPR Art. 17</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-pause-circle" aria-hidden="true"></i>
-              <strong>Right to Restriction (Art. 18)</strong>
-              Restrict how we process your data in certain circumstances.
-              <span class="j-tag">GDPR Art. 18</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-download" aria-hidden="true"></i>
-              <strong>Right to Portability (Art. 20)</strong>
-              Receive your data in a structured, machine-readable format.
-              <span class="j-tag">GDPR Art. 20</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-x-circle" aria-hidden="true"></i>
-              <strong>Right to Object (Art. 21)</strong>
-              Object to processing based on legitimate interest.
-              <span class="j-tag">GDPR Art. 21</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-toggle-off" aria-hidden="true"></i>
-              <strong>Right to Withdraw Consent (Art. 7)</strong>
-              Withdraw previously given consent at any time.
-              <span class="j-tag">GDPR Art. 7</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-flag" aria-hidden="true"></i>
-              <strong>Right to Lodge a Complaint</strong>
-              Complain to your local supervisory authority.
-              <span class="j-tag">GDPR Art. 77</span>
-            </div>
-          </div>
-          <p>To exercise any of these rights, contact us using the details in Section 19. We will respond within 30 days. If you are unsatisfied with our response, you may contact your national Data Protection Authority. A list of EU DPAs is available at <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">edpb.europa.eu</a>. UK residents may contact the <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">ICO</a>.</p>
+            <p class="muted">Some of these companies are based in the United States, so information you send through them may be processed outside Saint Lucia.</p>
 
-          <p>
-  We may request verification of identity before processing certain requests. Responses will be provided within 
-  the timeframes required by applicable law.
-</p>
+            <h3>How long we keep it</h3>
+            <p>If you ask for a quote and do not go ahead, we delete your details when we no longer need them. For clients, we keep project records for as long as we need them for warranty, tax and legal purposes. You can ask us to delete information we no longer need to keep.</p>
+
+            <h3>Keeping your information safe</h3>
+            <p>We limit who in our business can see your information and keep it on the devices and accounts we use to run the business. WhatsApp messages are end-to-end encrypted. Email is less secure, so please do not send bank details or passwords by email.</p>
+            <div class="note">
+              <p><strong>Protect yourself from payment scams.</strong> We will never ask for your card number, online banking password or PIN by message. Payment details for a project are confirmed in your written agreement. If you receive a message asking you to pay Verdesirs using different bank details, call us on +1 (758) 715-1506 before you pay.</p>
+            </div>
+
+            <h3>Your rights</h3>
+            <p>You can ask us to:</p>
+            <ul>
+              <li>tell you what information we hold about you and give you a copy,</li>
+              <li>correct information that is wrong,</li>
+              <li>delete information we no longer need to keep,</li>
+              <li>stop contacting you.</li>
+            </ul>
+            <p>Contact us using the details in <a href="#contact">Contact us</a>. We will reply within 30 days. We may ask you to confirm who you are first, so your information is not given to the wrong person.</p>
+            <p class="muted">Saint Lucia's Data Protection Act (No. 11 of 2011) sets out how personal information must be handled. Parts of it came into force in January 2023 and other parts are still to come. We follow its principles, and we give the same rights to everyone who contacts us, whether they live in Saint Lucia or abroad.</p>
+
+            <h3>Children</h3>
+            <p>Our services are for adults. We do not knowingly collect personal information from anyone under 18. If you believe a child has sent us personal information, contact us and we will delete it.</p>
+
+            <h3>Changes to this policy</h3>
+            <p>If our practices change, for example if we add a contact form or analytics, we will update this page and the "Last updated" date before the change takes effect.</p>
+          </section>
+
+          <!-- ================= TERMS ================= -->
+          <section id="terms" aria-labelledby="terms-heading">
+            <h2 id="terms-heading">Terms of Use</h2>
+            <p>By using this website, you agree to these terms. If you do not agree, please do not use the website.</p>
+
+            <h3>Quotes and construction work</h3>
+            <p>The information on this website, including descriptions of our services, typical timelines and answers to common questions, is general information. It is not a quote, an offer or a contract.</p>
+            <p>Every project is priced in a written quote after we understand your needs, which may include a site visit. No work begins until you have approved that written quote. The price, payment schedule, timeline, scope of work and any warranty for your project are set out in your written quote and agreement. If anything on this website differs from your written agreement, your written agreement applies.</p>
+
+            <h3>Website content</h3>
+            <p>The text, photos, logo and design of this website belong to Verdesirs Consulting Inc. or are used with permission. You are welcome to share links to our website. Please ask us before copying our photos or text for other uses.</p>
+            <p>We work to keep this website accurate and up to date, but we cannot promise it is always complete or current.</p>
+
+            <h3>Acceptable use</h3>
+            <p>Do not use this website for anything unlawful, or try to gain unauthorised access to it or interfere with how it works.</p>
+
+            <h3>Links to other websites</h3>
+            <p>Our website links to WhatsApp and Instagram. We are not responsible for the content or privacy practices of those services.</p>
+
+            <h3>Limitation of liability</h3>
+            <p>This website is provided "as is". To the extent the law allows, Verdesirs Consulting Inc. is not liable for any loss or damage that results from using this website or relying on its general information. This does not limit our responsibilities under any written agreement we sign with you.</p>
+
+            <h3>Governing law</h3>
+            <p>These terms are governed by the laws of Saint Lucia, and the courts of Saint Lucia have jurisdiction over any dispute about them.</p>
+          </section>
+
+          <!-- ================= ACCESSIBILITY ================= -->
+          <section id="accessibility" aria-labelledby="access-heading">
+            <h2 id="access-heading">Accessibility</h2>
+            <p>We want everyone to be able to use this website, including people who use screen readers, keyboards or zoom. The site is built to follow the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, including text descriptions for images, readable colour contrast, full keyboard access and clear page structure.</p>
+            <p>If anything on this website is hard for you to use, please tell us. We will fix it where we can and give you the information you need another way, such as by phone or WhatsApp.</p>
+          </section>
+
+          <!-- ================= CONTACT ================= -->
+          <section id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact us</h2>
+            <p>For questions about this page, or to make a privacy request:</p>
+            <ul class="contact-list">
+              <li><strong>WhatsApp or phone</strong>
+                <a href="https://wa.me/17587151506?text=Hello%20Verdesirs%2C%20I%20have%20a%20question%20about%20my%20personal%20information." target="_blank" rel="noopener noreferrer">WhatsApp +1 (758) 715-1506<span class="visually-hidden"> (opens in a new tab)</span></a>
+                or call <a href="tel:+17587151506">+1 (758) 715-1506</a></li>
+              <li><strong>Email</strong>
+                <a href="mailto:verdesirsconsultinginc@gmail.com">verdesirsconsultinginc@gmail.com</a></li>
+              <li><strong>Instagram</strong>
+                <a href="https://www.instagram.com/verdesirs_consulting_inc" target="_blank" rel="noopener noreferrer">@verdesirs_consulting_inc<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              <li><strong>Location</strong>
+                Gros Islet, Saint Lucia</li>
+              <li><strong>Hours</strong>
+                Monday to Saturday, 9 AM to 6 PM</li>
+            </ul>
+          </section>
+
         </div>
-
-        <!-- ─── 9. CCPA RIGHTS ─────────────────────── -->
-        <div class="legal-card" id="ccpa-rights">
-          <div class="legal-card-icon"><i class="bi bi-flag-fill" aria-hidden="true"></i></div>
-          <h2>9. Your Rights — California Residents (CCPA / CPRA) <span class="j-flag flag-us">CCPA</span></h2>
-          <p>If you are a California resident, the California Consumer Privacy Act (CCPA) as amended by the California Privacy Rights Act (CPRA) grants you specific rights regarding your personal information.</p>
-
-          <h3>Rights Under CCPA / CPRA</h3>
-          <div class="rights-grid">
-            <div class="right-item">
-              <i class="bi bi-eye" aria-hidden="true"></i>
-              <strong>Right to Know</strong>
-              Know what personal information we collect, use, disclose, or sell.
-              <span class="j-tag">CCPA § 1798.100</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-trash3" aria-hidden="true"></i>
-              <strong>Right to Delete</strong>
-              Request deletion of personal information we have collected from you.
-              <span class="j-tag">CCPA § 1798.105</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-pencil" aria-hidden="true"></i>
-              <strong>Right to Correct</strong>
-              Request correction of inaccurate personal information.
-              <span class="j-tag">CPRA Addition</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-download" aria-hidden="true"></i>
-              <strong>Right to Portability</strong>
-              Receive a copy of your personal information in a usable format.
-              <span class="j-tag">CCPA § 1798.100</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-ban" aria-hidden="true"></i>
-              <strong>Right to Opt-Out</strong>
-              Opt out of sale or sharing of personal information.
-              <span class="j-tag">CCPA § 1798.120</span>
-            </div>
-            <div class="right-item">
-              <i class="bi bi-shield-check" aria-hidden="true"></i>
-              <strong>Right to Non-Discrimination</strong>
-              We will not discriminate against you for exercising your rights.
-              <span class="j-tag">CCPA § 1798.125</span>
-            </div>
-          </div>
-
-          <h3>Do Not Sell or Share My Personal Information</h3>
-          <div class="optout-box">
-            <h3>Do Not Sell or Share My Personal Information</h3>
-            <p>This right is required to be disclosed clearly under California law. Here is our answer:</p>
-            <div class="optout-answer">
-              <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-              We do not sell or share your personal information. Period.
-            </div>
-            <p style="margin-top:.85rem;margin-bottom:0;font-size:.78rem;">
-              <span class="jl-biz"></span> does not sell, rent, share, or disclose personal information to third parties for their own commercial purposes. No opt-out mechanism is required because there is nothing to opt out of. This statement satisfies the CCPA § 1798.120 disclosure requirement.
-            </p>
-          </div>
-
-          <h3>Categories of Personal Information Collected (Last 12 Months)</h3>
-          <table class="data-table">
-            <thead><tr><th>Category</th><th>Collected?</th><th>Source</th><th>Purpose</th><th>Sold?</th></tr></thead>
-            <tbody>
-              <tr><td>Identifiers (name, email, phone)</td><td>Only if shared by you via WhatsApp</td><td>You</td><td>Order fulfilment</td><td>No</td></tr>
-              <tr><td>Internet / network activity</td><td>No — not collected</td><td>N/A</td><td>N/A</td><td>No</td></tr>
-              <tr><td>Geolocation (general)</td><td>No — not collected</td><td>N/A</td><td>N/A</td><td>No</td></tr>
-              <tr><td>Financial information</td><td>No — this website does not process payments</td><td>N/A</td><td>N/A</td><td>No</td></tr>
-              <tr><td>Sensitive personal information</td><td>No</td><td>N/A</td><td>N/A</td><td>No</td></tr>
-            </tbody>
-          </table>
-
-          <p>To exercise any California privacy right, contact us via the details in Section 19. We will verify your identity and respond within 45 days as required by law, with one possible extension of an additional 45 days where reasonably necessary.</p>
-
-          <p>
-  We may request verification of identity before processing certain requests. Responses will be provided within 
-  the timeframes required by applicable law.
-</p>
-        </div>
-
-        <!-- ─── 10. US STATE LAWS ──────────────────── -->
-        <div class="legal-card" id="us-state-rights">
-          <div class="legal-card-icon"><i class="bi bi-map" aria-hidden="true"></i></div>
-          <h2>10. US State Privacy Laws <span class="j-flag flag-us">US States</span></h2>
-          <p>In addition to California, the following US states have enacted comprehensive privacy laws. Residents of these states have rights substantially similar to those described in Section 9. This policy is designed to satisfy all of them simultaneously.</p>
-          <table class="data-table">
-            <thead><tr><th>State</th><th>Law</th><th>Core Rights Covered by This Policy</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Virginia</strong></td><td>CDPA</td><td>Access, delete, correct, portability, opt-out of sale</td></tr>
-              <tr><td><strong>Colorado</strong></td><td>CPA</td><td>Access, delete, correct, portability, opt-out, appeal</td></tr>
-              <tr><td><strong>Connecticut</strong></td><td>CTDPA</td><td>Access, delete, correct, portability, opt-out, appeal</td></tr>
-              <tr><td><strong>Texas</strong></td><td>TDPSA</td><td>Access, delete, correct, portability, opt-out of sale</td></tr>
-              <tr><td><strong>Oregon</strong></td><td>OCPA</td><td>Access, delete, correct, portability, opt-out</td></tr>
-              <tr><td><strong>Montana</strong></td><td>MCDPA</td><td>Access, delete, correct, portability, opt-out</td></tr>
-              <tr><td><strong>Indiana</strong></td><td>IDPA</td><td>Access, delete, correct, portability, opt-out</td></tr>
-              <tr><td><strong>Tennessee</strong></td><td>TIPA</td><td>Access, delete, correct, portability, opt-out</td></tr>
-            </tbody>
-          </table>
-          <div class="legal-highlight">
-            Residents of all listed states may exercise their rights by contacting us using the details in Section 19. We treat all US state privacy requests with the same response standard — 45 days, with one possible extension — regardless of which state you reside in. We do not discriminate against residents exercising their privacy rights.
-          </div>
-          <p>If you believe we have not responded to your request appropriately, you have the right to appeal our decision and to lodge a complaint with your state's Attorney General. Contact details for state AGs are available via your state government's official website.</p>
-        </div>
-
-        <!-- ─── 11. CARIBBEAN RIGHTS ──────────────── -->
-        <div class="legal-card" id="carib-rights">
-          <div class="legal-card-icon"><i class="bi bi-water" aria-hidden="true"></i></div>
-          <h2>11. Caribbean Residents' Rights <span class="j-flag flag-carib">Caribbean</span></h2>
-          <p>Data protection law across the Caribbean is at various stages of development. The following territories have active legislation that may apply to this website and its visitors:</p>
-          <table class="data-table">
-            <thead><tr><th>Territory</th><th>Law</th><th>Key Rights</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Jamaica</strong></td><td>Data Protection Act 2020</td><td>Access, correction, erasure, objection, complaint to Access to Information Unit</td></tr>
-              <tr><td><strong>Trinidad &amp; Tobago</strong></td><td>Data Protection Act 2011</td><td>Access, correction, suppression, complaint to the Information Commissioner</td></tr>
-              <tr><td><strong>Barbados</strong></td><td>Data Protection Act 2019</td><td>Access, rectification, erasure, complaint to the Data Protection Commissioner</td></tr>
-              <tr><td><strong>Cayman Islands</strong></td><td>Data Protection Act 2017</td><td>Access, rectification, erasure, restriction, portability, complaint to the Ombudsman</td></tr>
-              <tr><td><strong>Bahamas</strong></td><td>Data Protection (Privacy) Act 2003</td><td>Access, correction, complaint to the Data Protection Commissioner</td></tr>
-              <tr><td><strong>Saint Lucia</strong></td><td>No comprehensive law (drafts in progress)</td><td>GDPR-equivalent protections applied voluntarily by this business</td></tr>
-              <tr><td><strong>Other OECS territories</strong></td><td>OECS harmonisation in progress</td><td>GDPR-equivalent protections applied voluntarily by this business</td></tr>
-            </tbody>
-          </table>
-          <p>Regardless of your specific territory, <span class="jl-biz"></span> applies GDPR-equivalent data protection standards to all visitors. If your territory has active legislation, you may also exercise your rights through that territory's designated authority. Contact us directly and we will assist you.</p>
-        </div>
-
-        <!-- ─── 12. COPPA ─────────────────────────── -->
-        <div class="legal-card" id="coppa">
-          <div class="legal-card-icon"><i class="bi bi-person-heart" aria-hidden="true"></i></div>
-          <h2>12. Children's Privacy (COPPA) <span class="j-flag flag-us">COPPA</span> <span class="j-flag flag-all">All Regions</span></h2>
-          <p>This website is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13 (or under 16 where required by GDPR for EU residents).</p>
-          <p>If you are a parent or guardian and believe your child has submitted personal information to this website, please contact us immediately at the details in Section 19. We will promptly delete such information from our records.</p>
-          <p>This business complies with the US Children's Online Privacy Protection Act (COPPA) and with GDPR Article 8 regarding children's consent in the European Union.</p>
-        </div>
-
-        <!-- ─── 13. CAN-SPAM ──────────────────────── -->
-        <div class="legal-card" id="canspam">
-          <div class="legal-card-icon"><i class="bi bi-envelope-check" aria-hidden="true"></i></div>
-          <h2>13. Commercial Email (CAN-SPAM Act) <span class="j-flag flag-us">US</span></h2>
-          <p>If <span class="jl-biz"></span> sends commercial email communications, we comply with the US CAN-SPAM Act. This means:</p>
-          <ul>
-            <li>We never use deceptive subject lines or sender information</li>
-            <li>We identify every commercial message clearly as an advertisement where required</li>
-            <li>We include our physical or postal address in every commercial email</li>
-            <li>We provide a clear and easy way to opt out of future emails</li>
-            <li>We honour opt-out requests within 10 business days</li>
-            <li>We do not sell or transfer your email address to third-party mailing lists</li>
-          </ul>
-          <p>This website does not currently collect email addresses. If this changes, this section will be updated accordingly.</p>
-        </div>
-
-        <!-- ─── 14. ACCESSIBILITY ─────────────────── -->
-        <div class="legal-card" id="accessibility">
-          <div class="legal-card-icon"><i class="bi bi-universal-access" aria-hidden="true"></i></div>
-          <h2>14. Web Accessibility <span class="j-flag flag-all">All Regions</span></h2>
-          <p><span class="jl-biz"></span> is committed to making this website accessible to all users, including those with disabilities. This website is designed with the goal of meeting Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards 
-  to improve accessibility and usability for all users. These standards include:</p>
-          <ul>
-            <li>Descriptive alternative text on all meaningful images</li>
-            <li>Sufficient color contrast between text and background elements</li>
-            <li>Keyboard navigability throughout the page</li>
-            <li>Semantic HTML structure for screen reader compatibility</li>
-            <li>No content conveyed by color alone</li>
-          </ul>
-          <p>If you experience accessibility barriers on this website, please contact us via WhatsApp or email (Section 19) and we will make reasonable accommodations or provide the information you need through an accessible alternative format.</p>
-          <p style="font-size:.8rem;opacity:.65;">Note: Accessibility is not strictly a data-privacy matter, but we include this commitment here for full transparency. This applies regardless of where a visitor is located.</p>
-        </div>
-
-        <!-- ─── 15. DATA RETENTION ────────────────── -->
-        <div class="legal-card" id="retention">
-          <div class="legal-card-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
-          <h2>15. Data Retention <span class="j-flag flag-all">All Regions</span></h2>
-          <p>We retain personal data only as long as necessary for the purposes stated in this policy:</p>
-          <table class="data-table">
-            <thead><tr><th>Data Type</th><th>Retention Period</th><th>Reason</th></tr></thead>
-            <tbody>
-              <tr><td>WhatsApp conversations</td><td>Within WhatsApp's platform per their policy</td><td>We do not export or store chat logs externally</td></tr>
-              <tr><td>Cookie consent record</td><td>12 months (stored locally in your browser)</td><td>To avoid asking again unnecessarily</td></tr>
-              <tr><td>Order information (shared via WhatsApp)</td><td>As required for transaction records — typically 7 years for tax/accounting purposes</td><td>Legal and accounting obligation</td></tr>
-            </tbody>
-          </table>
-          <p>When data is no longer required, it is deleted or anonymised. You may request earlier deletion of any personal data we hold about you (subject to legal retention requirements) by contacting us at the details in Section 19.</p>
-        </div>
-
-        <!-- ─── 16. SECURITY ──────────────────────── -->
-        <div class="legal-card" id="security">
-          <div class="legal-card-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
-          <h2>16. Security <span class="j-flag flag-all">All Regions</span></h2>
-          <p>We implement appropriate technical and organisational measures to protect your personal data against accidental loss, unauthorised access, disclosure, alteration, or destruction. These measures include:</p>
-          <ul>
-            <li>HTTPS encryption on all pages (TLS/SSL)</li>
-            <li>No storage of payment card data on our servers (this website does not process payments)</li>
-            <li>Analytics data limited to anonymised, aggregate statistics</li>
-            <li>No local databases storing visitor personal information</li>
-          </ul>
-          <p>While we take all reasonable precautions, no method of internet transmission is 100% secure. In the event of a data breach that is likely to result in high risk to your rights and freedoms, we will notify affected individuals and relevant supervisory authorities as required by applicable law (within 72 hours under GDPR; as required under applicable US state laws).</p>
-        </div>
-
-        <!-- ─── 17. TERMS OF SERVICE ──────────────── -->
-        <div class="legal-card" id="terms">
-          <div class="legal-card-icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></div>
-          <h2>17. Terms of Service <span class="j-flag flag-all">All Regions</span></h2>
-
-          <h3>Acceptance of Terms</h3>
-          <p>By accessing or using this website, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use this website.</p>
-
-          <h3>Acceptable Use</h3>
-          <p>You agree to use this website only for lawful purposes. You must not use this website in any way that is unlawful, harmful, fraudulent, misleading, defamatory, or that violates the rights of any third party. You must not attempt to gain unauthorised access to any part of this website or its underlying infrastructure.</p>
-
-          <h3>Intellectual Property</h3>
-          <p>All content on this website — including text, images, logos, graphics, design, layout, and code — is the intellectual property of <strong><span class="jl-biz"></span></strong> unless otherwise attributed. You may not reproduce, copy, modify, distribute, transmit, display, publish, or create derivative works from any content on this website without prior written permission from <span class="jl-biz"></span>.</p>
-
-          <h3>Accuracy of Information</h3>
-          <p><span class="jl-biz"></span> makes reasonable efforts to ensure all information on this website is accurate, current, and complete. However, we make no warranties or representations regarding the accuracy, completeness, or fitness for any particular purpose of the content. Prices, availability, product descriptions, and business hours are subject to change without notice.</p>
-
-          <h3>Orders and Transactions</h3>
-          <p>All orders placed via WhatsApp are subject to acceptance and availability. Placing an order does not constitute a binding contract until we confirm acceptance. <span class="jl-biz"></span> reserves the right to refuse or cancel any order at its sole discretion. 
-            Refund and cancellation terms are available upon request via WhatsApp prior to placing an order.</p>
-          <p>All prices are displayed in <strong>United States Dollars (USD)</strong> unless otherwise stated. Eastern Caribbean Dollar (XCD) equivalents may be accepted for in-person transactions at the prevailing pegged exchange rate.</p>
-
-<h3>Refunds and Cancellations</h3>
-<p>
-  Due to the nature of digital services, all sales are considered final unless otherwise specified in a separate 
-  written agreement. However, refund requests may be considered on a case-by-case basis if submitted within 
-  7 days of purchase. <span class="jl-biz"></span> reserves the right to approve or deny such requests at its sole discretion.
-</p>
-          
-          <h3>External Links</h3>
-          <p>This website contains links to external platforms including WhatsApp, Instagram, and Facebook. These links are provided for your convenience. <span class="jl-biz"></span> is not responsible for the content, privacy practices, or terms of any external website. Accessing external links is at your own risk.</p>
-
-          <h3>Limitation of Liability</h3>
-          <p>To the fullest extent permitted by applicable law, <span class="jl-biz"></span> and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, this website — including but not limited to loss of revenue, loss of data, or loss of business opportunity — even if we have been advised of the possibility of such damages.</p>
-          <p>Our total liability to you for any claim arising from use of this website shall not exceed the amount you paid to <span class="jl-biz"></span> in the 12 months preceding the claim, or USD $100, whichever is greater.</p>
-
-          <h3>Service Availability</h3>
-<p>
-  While we strive to ensure that the website is available at all times, we do not guarantee uninterrupted or 
-  error-free operation. Access may be suspended temporarily without notice due to maintenance, system failure, 
-  or other factors beyond our control.
-</p>
-          
-          <h3>Disclaimer of Warranties</h3>
-          <p>This website is provided "as is" and "as available" without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that this website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
-
-          <h3>Governing Law and Jurisdiction</h3>
-          <p>These Terms of Service are governed by and construed in accordance with the laws of <strong><span class="jl-location"></span></strong>, without regard to its conflict of law provisions. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts of <span class="jl-location"></span>, except where mandatory local consumer protection laws in your jurisdiction require otherwise.</p>
-          <p>For US customers: nothing in these terms limits any rights you may have under applicable US federal or state consumer protection law. For EU customers: nothing in these terms overrides your statutory rights under applicable EU consumer protection directives.</p>
-
-          <h3>Severability</h3>
-          <p>If any provision of these Terms of Service is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be modified to the minimum extent necessary to make it enforceable, or severed if modification is not possible, and the remaining provisions shall continue in full force and effect.</p>
-
-          <h3>Indemnification</h3>
-<p>
-  You agree to indemnify, defend, and hold harmless <span class="jl-biz"></span>, its owners, affiliates, and service providers 
-  from and against any claims, liabilities, damages, losses, and expenses, including legal fees, arising out of or 
-  in any way connected with your use or misuse of this website, your violation of these terms, or your violation of 
-  any applicable laws or regulations.
-</p>
-          <h3>Force Majeure</h3>
-<p>
-  <span class="jl-biz"></span> shall not be held liable for any failure or delay in performance resulting from events beyond its 
-  reasonable control, including but not limited to natural disasters, acts of government, internet outages, 
-  third-party service failures, or other unforeseen circumstances.
-</p>
-        </div>
-
-        <!-- ─── 18. POLICY CHANGES ─────────────────── -->
-        <div class="legal-card" id="changes">
-          <div class="legal-card-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
-          <h2>18. Changes to This Policy <span class="j-flag flag-all">All Regions</span></h2>
-          <p>We reserve the right to update this Privacy Policy and Terms of Service at any time. When we make changes, we will update the "Last updated" date at the top of this page.</p>
-          <p>For material changes — particularly those that affect how we process personal data or limit your rights — we will make reasonable efforts to notify users proactively, which may include a notice on the website homepage or, where applicable, a direct notification via WhatsApp.</p>
-          <p>Your continued use of this website after any changes have been posted constitutes your acceptance of the revised policy. If you do not agree to the revised terms, you should discontinue use of this website.</p>
-          <p>We recommend reviewing this page periodically. The most current version will always be available at <strong><span class="jl-url"></span>/legal.html</strong>.</p>
-        </div>
-
-        <!-- ─── 19. CONTACT ───────────────────────── -->
-        <div class="legal-card" id="contact">
-          <div class="legal-card-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></div>
-          <h2>19. Contact Us &amp; Rights Requests <span class="j-flag flag-all">All Regions</span></h2>
-          <p>To exercise any of your privacy rights, ask a question about this policy, report an accessibility issue, or raise a data protection concern — contact us directly. We take all requests seriously and will respond within the legally required timeframe for your jurisdiction (30 days for GDPR; 45 days for CCPA; without undue delay for Caribbean laws).</p>
-          <p>Please state clearly in your message which right you wish to exercise and which jurisdiction's law you are relying on. This helps us process your request correctly and promptly.</p>
-          <div class="contact-card">
-            <h3><span class="jl-biz"></span></h3>
-            <p>Send us a message on WhatsApp and we will respond during business hours — Monday to Saturday, 9 AM to 6 PM.</p>
-            <a href="https://wa.me/JL_WA_NUM?text=I%20have%20a%20privacy%20rights%20request%20regarding%20your%20website">
-              <i class="bi bi-whatsapp" aria-hidden="true"></i> Contact Us on WhatsApp
-            </a>
-          </div>
-          <p style="text-align:center;font-size:.78rem;opacity:.55;margin-top:1rem;">
-            This Privacy Policy was last reviewed and updated: <strong><span class="jl-date"></span></strong>.<br>
-            Website designed and built by <a href="https://jamalinks758.github.io/jamalinks" target="_blank" rel="noopener noreferrer" style="color:var(--gold,#c9a84c)">jamaLinks</a> · Saint Lucia, Caribbean.
-          </p>
-        </div>
-
-      </div><!-- end col-lg-9 -->
-    </div><!-- end row -->
-  </div><!-- end container -->
-</section>
-
-</main>
-
-<!-- ══ FOOTER ═══════════════════════════════════════════ -->
-<footer role="contentinfo">
-  <div class="container">
-    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>© <span id="footer-year"></span> <span class="jl-biz"></span>. All rights reserved.</span>
-      <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
-        <!-- CCPA Required Footer Link — auto-hidden if targetsUS = false -->
-        <a id="ccpa-footer-link" href="#ccpa-rights" style="font-size:.75rem;opacity:.55;color:inherit;text-decoration:none;">Do Not Sell or Share My Personal Information</a>
-        <a href="index.html" style="font-size:.82rem;opacity:.55;color:inherit;text-decoration:none;">← Back to Website</a>
       </div>
     </div>
-  </div>
-</footer>
+  </main>
 
-<!-- ══ WHATSAPP FLOAT ═══════════════════════════════════ -->
-<a href="https://wa.me/JL_WA_NUM?text=Hi%20I%20have%20a%20question" class="wa-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-  <i class="bi bi-whatsapp" aria-hidden="true"></i>
-</a>
+  <footer role="contentinfo">
+    <div class="container">
+      <span>&copy; 2026 Verdesirs Consulting Inc. All rights reserved.</span>
+      <nav class="ft-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
+        <a href="#accessibility">Accessibility</a>
+      </nav>
+      <span>Built by <a href="https://jamalsamuel.online" target="_blank" rel="noopener noreferrer" aria-label="Built by Jamal Samuel, opens in a new tab">Jamal Samuel</a></span>
+    </div>
+  </footer>
 
-<!-- ══ SCRIPTS ══════════════════════════════════════════ -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmQKZr5QFBkRQqEpfGXL1P1/1j5u"
-        crossorigin="anonymous"></script>
-<script>
-/* ── Theme Engine ──────────────────────────────────── */
-const html  = document.documentElement;
-const STORE = 'jama-theme';
-function getInitialTheme() {
-  const saved = localStorage.getItem(STORE);
-  if (saved) return saved;
-  const h = new Date().getHours();
-  return (h >= 19 || h < 6) ? 'dark' : 'light';
-}
-let current = getInitialTheme();
-function applyTheme(t) {
-  current = t;
-  html.setAttribute('data-theme', t);
-  localStorage.setItem(STORE, t);
-  const dark = t === 'dark';
-  const icon  = document.getElementById('themeIcon');
-  const iconM = document.getElementById('themeIconMob');
-  if (icon)  icon.className  = dark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
-  if (iconM) iconM.className = dark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
-}
-applyTheme(current);
-const toggle = () => applyTheme(current === 'light' ? 'dark' : 'light');
-document.getElementById('themeToggle')    ?.addEventListener('click', toggle);
-document.getElementById('themeToggleMob') ?.addEventListener('click', toggle);
-
-/* ── Navbar scroll ─────────────────────────────────── */
-const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
-
-/* ── Smooth scroll TOC ─────────────────────────────── */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (!t) return;
-    e.preventDefault();
-    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-});
-
-/* ── Auto year ─────────────────────────────────────── */
-document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-  // Update logo alt text with business name
-const logoImg = document.getElementById('jl-logo-img');
-if (logoImg) logoImg.alt = C.businessName + ' Logo';
-</script>
-
-<!--
-════════════════════════════════════════════════════════════════════
-  jamaLinks LEGAL CONFIG SYSTEM
-  ════════════════════════════════════════════════════════════════════
-  INSTRUCTIONS FOR EACH CLIENT BUILD:
-  ─────────────────────────────────────────────────────────────────
-  1. Edit ONLY the values inside CONFIG below
-  2. Set feature flags (true/false) to match what's on the site
-  3. Save. The rest is automatic.
-  ════════════════════════════════════════════════════════════════════
--->
-<script id="jl-config">
-
-/* ══════════════════════════════════════════════════════════════════
-   STEP 1 — CLIENT INFORMATION
-   Fill in every field. Leave empty string "" if not applicable.
-   ══════════════════════════════════════════════════════════════════ */
-const CONFIG = {
-
-  // ── Business Identity ──────────────────────────────────────────
-  businessName   : "Verdesirs Consulting Inc.",           // Client's trading name
-  businessPhone  : "17587151506",                 // WhatsApp number — digits only, no spaces
-  businessEmail  : "verdesirsconsultinginc@gmail.com",   // Business email — leave "" if none
-  businessAddress: "Gros Islet, Saint Lucia",       // Physical address or "Based in X, Y"
-  websiteURL     : "www.verdesirsconsultinginc.com",         // Domain — no https://
-  location       : "Saint Lucia",                 // Island / Country (for governing law)
-  policyDate     : "April 2026",                // Month Year of this policy version
-
-  // ── Business Hours (shown in contact section) ──────────────────
-  businessHours  : "Monday – Saturday, 9 AM – 6 PM",
-
-  // ── Refund Window (shown in refund policy) ─────────────────────
-  refundDays     : "7",                           // Number of days for refund consideration
-
-/* ══════════════════════════════════════════════════════════════════
-   STEP 2 — FEATURE FLAGS
-   Set each to true or false based on what's installed on the site.
-   This controls which legal sections appear automatically.
-   ══════════════════════════════════════════════════════════════════ */
-
-  // ── Analytics ──────────────────────────────────────────────────
-  usesGA4        : false,    // Google Analytics 4 installed?
-  usesPlausible  : false,   // Plausible Analytics installed?
-  // NOTE: Set only one to true. If both false, analytics section hides.
-
-  // ── Tracking & Advertising ────────────────────────────────────
-  usesFbPixel    : false,   // Facebook / Meta Pixel installed?
-
-  // ── Payments ──────────────────────────────────────────────────
-  usesPaypal     : false,    // No payment processor of any kind is used — all commercial arrangements happen off-site via WhatsApp.
-  usesStripe     : false,   // Stripe (future use)
-
-  // ── Communication ─────────────────────────────────────────────
-  usesWhatsapp   : true,    // WhatsApp buttons on the site?
-  usesEmail      : false,   // Does client collect email addresses?
-  usesForms      : false,   // Any contact / order forms on the site?
-
-  // ── Market ────────────────────────────────────────────────────
-  targetsUS      : false,    // Will US visitors be targeted or expected?
-  targetsEU      : false,    // Will EU visitors be targeted or expected?
-
-};
-
-
-/* ══════════════════════════════════════════════════════════════════
-   ─── DO NOT EDIT BELOW THIS LINE ───────────────────────────────
-   The engine reads CONFIG and populates the entire page.
-   ══════════════════════════════════════════════════════════════════ */
-
-document.addEventListener('DOMContentLoaded', function () {
-
-  const C = CONFIG;
-  const waBase = `https://wa.me/${C.businessPhone}`;
-
-  /* ── 1. Text replacements ────────────────────────────────────── */
-  const fill = (sel, val) => {
-    document.querySelectorAll(sel).forEach(el => { el.textContent = val; });
-  };
-  const fillHTML = (sel, val) => {
-    document.querySelectorAll(sel).forEach(el => { el.innerHTML = val; });
-  };
-
-  fill('.jl-biz',      C.businessName);
-  fill('.jl-url',      C.websiteURL);
-  fill('.jl-location', C.location);
-  fill('.jl-date',     C.policyDate);
-  fill('.jl-phone',    C.businessPhone);
-  fill('.jl-hours',    C.businessHours);
-  fill('.jl-refund-days', C.refundDays);
-
-  // Email line — show or hide depending on whether email is provided
-  document.querySelectorAll('.jl-email-line').forEach(el => {
-    if (C.businessEmail) {
-      el.innerHTML = `✉️ <a href="mailto:${C.businessEmail}" style="color:var(--gold,#c9a84c)">${C.businessEmail}</a>`;
-    } else {
-      el.closest('br') && el.previousSibling && el.previousSibling.remove();
-      el.remove();
-    }
-  });
-  fill('.jl-email', C.businessEmail || '');
-
-  /* ── 2. Page meta ────────────────────────────────────────────── */
-  document.title = `Privacy Policy & Terms of Service — ${C.businessName}`;
-  const metaDesc = document.getElementById('page-desc');
-  if (metaDesc) metaDesc.content = `Privacy Policy and Terms of Service for ${C.businessName}. Full international compliance covering GDPR, CCPA, and Caribbean data protection laws.`;
-
-  /* ── 3. WhatsApp links — update all wa.me URLs ───────────────── */
-  document.querySelectorAll('a[href*="JL_WA_NUM"]').forEach(a => {
-    a.href = a.href.replace('JL_WA_NUM', C.businessPhone);
-  });
-  // Also catch any WhatsApp links that were already partially built
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
-    if (a.href.includes('JL_WA_NUM')) {
-      a.href = a.href.replace('JL_WA_NUM', C.businessPhone);
-    }
-  });
-
-  /* ── 4. Address block ────────────────────────────────────────── */
-  document.querySelectorAll('.jl-address').forEach(el => {
-    el.textContent = C.businessAddress;
-  });
-
-  /* ── 5. Website URL links ────────────────────────────────────── */
-  document.querySelectorAll('.jl-url-link').forEach(a => {
-    a.href = `https://${C.websiteURL}`;
-    a.textContent = C.websiteURL;
-  });
-
-  /* NOTE: The analytics/PayPal/Facebook-Pixel feature-flag toggles that used to
-     live here (jl-section-ga4, jl-section-plausible, jl-analytics-card,
-     jl-section-fbpixel, jl-section-paypal) referenced HTML elements that did not
-     exist anywhere in this document — they were non-functional dead code.
-     Flipping those config flags never controlled what content actually rendered.
-     The relevant sections have been rewritten directly with accurate, static
-     content instead of relying on a toggle mechanism. Removed 2026-08-28. */
-
-  /* ── 9. Feature Flag: WhatsApp sections ─────────────────────── */
-  document.querySelectorAll('.jl-section-whatsapp').forEach(el => {
-    el.style.display = C.usesWhatsapp ? '' : 'none';
-  });
-
-  /* ── 10. Feature Flag: Email / CAN-SPAM ─────────────────────── */
-  const canspamCard = document.getElementById('canspam');
-  if (canspamCard) canspamCard.style.display = (C.usesEmail || C.targetsUS) ? '' : 'none';
-
-  /* ── 11. Feature Flag: US sections ──────────────────────────── */
-  document.querySelectorAll('.jl-section-us').forEach(el => {
-    el.style.display = C.targetsUS ? '' : 'none';
-  });
-  // US state law card
-  const usStateCard = document.getElementById('us-state-rights');
-  if (usStateCard) usStateCard.style.display = C.targetsUS ? '' : 'none';
-  // CCPA card
-  const ccpaCard = document.getElementById('ccpa-rights');
-  if (ccpaCard) ccpaCard.style.display = C.targetsUS ? '' : 'none';
-  // CCPA footer link
-  const ccpaFooterLink = document.getElementById('ccpa-footer-link');
-  if (ccpaFooterLink) ccpaFooterLink.style.display = C.targetsUS ? '' : 'none';
-
-  /* ── 12. Feature Flag: EU sections ──────────────────────────── */
-  const gdprCard = document.getElementById('gdpr-rights');
-  if (gdprCard) gdprCard.style.display = C.targetsEU ? '' : 'none';
-  const intlCard = document.getElementById('international');
-  if (intlCard) intlCard.style.display = C.targetsEU ? '' : 'none';
-  const legalBasisCard = document.getElementById('legal-basis');
-  if (legalBasisCard) legalBasisCard.style.display = C.targetsEU ? '' : 'none';
-
-  /* ── 13. Compliance pills in hero ────────────────────────────── */
-  const pillGDPR  = document.getElementById('pill-gdpr');
-  const pillCCPA  = document.getElementById('pill-ccpa');
-  const pillStates = document.getElementById('pill-states');
-  if (pillGDPR)   pillGDPR.style.display   = C.targetsEU ? '' : 'none';
-  if (pillCCPA)   pillCCPA.style.display   = C.targetsUS ? '' : 'none';
-  if (pillStates) pillStates.style.display = C.targetsUS ? '' : 'none';
-
-  /* ── 14. TOC links — hide entries for hidden sections ──────────  */
-  const tocLinks = {
-    '#gdpr-rights'     : C.targetsEU,
-    '#ccpa-rights'     : C.targetsUS,
-    '#us-state-rights' : C.targetsUS,
-    '#international'   : C.targetsEU,
-    '#legal-basis'     : C.targetsEU,
-    '#canspam'         : (C.usesEmail || C.targetsUS),
-  };
-  document.querySelectorAll('.toc-link').forEach(a => {
-    const href = a.getAttribute('href');
-    if (href && tocLinks.hasOwnProperty(href) && !tocLinks[href]) {
-      a.style.display = 'none';
-    }
-  });
-
-  /* ── 15. Console confirmation ────────────────────────────────── */
-  console.log(`%cjamaLinks Legal Config Loaded`, 'color:#c9a84c;font-weight:bold;font-size:12px');
-  console.log(`Business: ${C.businessName} | Location: ${C.location}`);
-  console.log(`GA4: ${C.usesGA4} | Plausible: ${C.usesPlausible} | PayPal: ${C.usesPaypal} | US Targeting: ${C.targetsUS} | EU Targeting: ${C.targetsEU}`);
-
-});
-</script>
+  <a href="https://wa.me/17587151506?text=Hi%2C%20I%E2%80%99m%20interested%20in%20a%20construction%20project.%20Can%20I%20get%20a%20quote%3F"
+     class="wa-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat with Verdesirs Consulting Inc. on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
 
 </body>
 </html>
