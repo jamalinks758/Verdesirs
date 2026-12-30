@@ -257,9 +257,21 @@
     white-space: nowrap;
   }
 
-  .nav-link:hover {
-    color: var(--gold);
-    background: rgba(201,168,76,0.08);
+  /* Explicit state colours outrank Bootstrap's generic .nav-link focus rules.
+     Change fill and label together, without a low-contrast crossfade. */
+  #mainNav .nav-links .nav-link { transition: none; }
+  #mainNav .nav-links .nav-link:hover,
+  #mainNav .nav-links .nav-link:focus,
+  #mainNav .nav-links .nav-link:active {
+    color: var(--navy);
+    background-color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  #mainNav .nav-links .nav-link:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: -5px;
+    box-shadow: none;
   }
 
   /* ── GET A QUOTE CTA ── */
@@ -282,7 +294,19 @@
     margin-left: 6px;
   }
 
-  .nav-cta:hover { background: var(--wa-green-cta-dark); color: #fff; }
+  #mainNav .nav-links .nav-cta:hover,
+  #mainNav .nav-links .nav-cta:focus,
+  #mainNav .nav-links .nav-cta:active {
+    background: var(--wa-green-cta-dark);
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  #mainNav .nav-links .nav-cta:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -5px;
+    box-shadow: none;
+  }
 
   /* ── HAMBURGER BUTTON ─────────────────────────────────
      Hidden on desktop. Shown on mobile.
@@ -391,11 +415,6 @@
       white-space: normal;
     }
 
-    .nav-link:hover {
-      background: rgba(201,168,76,0.1);
-      color: var(--gold);
-    }
-
     .nav-links li:last-child .nav-link,
     .nav-links li:last-child { border-bottom: none; }
 
@@ -423,7 +442,9 @@
     position: relative;
     min-height: 100vh;
     background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800&q=90') center/cover no-repeat;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(auto, 1fr) auto;
     align-items: center;
     overflow: hidden;
   }
@@ -556,13 +577,12 @@
     background: rgba(201,168,76,0.08);
   }
 
+  /* A dedicated grid row follows the hero content. It cannot cover its CTAs. */
   .hero-scroll-indicator {
-    position: absolute;
-    bottom: 40px;
-    left: 0;
-    right: 0;
+    position: relative;
     width: max-content;
-    margin-inline: auto;
+    max-width: 100%;
+    margin: 0 auto clamp(16px, 3vh, 40px);
     pointer-events: none;
     z-index: 2;
     display: flex;
@@ -575,9 +595,9 @@
 
   .scroll-line {
     width: 1px;
-    height: 50px;
+    height: clamp(28px, 6vh, 50px);
     background: linear-gradient(to bottom, var(--gold), transparent);
-    animation: scrollPulse 2s infinite;
+    animation: scrollPulse 2s 2;
   }
 
   .scroll-text {
@@ -1908,9 +1928,11 @@ html {
 }
 
 /* ===== STAGE 02 — zoom / reflow barriers ===== */
-/* Decorative indicator must not cross the actual call-to-action controls. */
-@media (max-width: 767px), (max-height: 650px) {
-  .hero-scroll-indicator { display: none; }
+/* The decorative cue is now in normal flow at every viewport size.
+   Honour motion preferences for the restored cue; leave it visible and still. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-indicator { opacity: 1; animation: none; }
+  .scroll-line { animation: none; }
 }
 
 /* The disclosure is not a modal. Close on leaving the nav; while open,
