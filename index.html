@@ -257,9 +257,21 @@
     white-space: nowrap;
   }
 
-  .nav-link:hover {
-    color: var(--gold);
-    background: rgba(201,168,76,0.08);
+  /* Explicit state colours outrank Bootstrap's generic .nav-link focus rules.
+     Change fill and label together, without a low-contrast crossfade. */
+  #mainNav .nav-links .nav-link { transition: none; }
+  #mainNav .nav-links .nav-link:hover,
+  #mainNav .nav-links .nav-link:focus,
+  #mainNav .nav-links .nav-link:active {
+    color: var(--navy);
+    background-color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  #mainNav .nav-links .nav-link:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: -5px;
+    box-shadow: none;
   }
 
   /* ── GET A QUOTE CTA ── */
@@ -282,7 +294,19 @@
     margin-left: 6px;
   }
 
-  .nav-cta:hover { background: var(--wa-green-cta-dark); color: #fff; }
+  #mainNav .nav-links .nav-cta:hover,
+  #mainNav .nav-links .nav-cta:focus,
+  #mainNav .nav-links .nav-cta:active {
+    background: var(--wa-green-cta-dark);
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  #mainNav .nav-links .nav-cta:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -5px;
+    box-shadow: none;
+  }
 
   /* ── HAMBURGER BUTTON ─────────────────────────────────
      Hidden on desktop. Shown on mobile.
@@ -352,24 +376,33 @@
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      background: rgba(13,27,62,0.98);
-      backdrop-filter: blur(12px);
+      flex-wrap: nowrap;
+      background: var(--navy);
       border-top: 1px solid rgba(201,168,76,0.25);
       box-shadow: 0 8px 32px rgba(0,0,0,0.4);
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.35s ease, padding 0.35s ease;
+      visibility: hidden;
+      pointer-events: none;
       padding: 0 0;
     }
 
-    /* Open state — JS adds .open to #navMenu */
+    /* Open state: independently scrollable; size set from the actual viewport. */
     .nav-links.open {
-      max-height: 480px;
+      max-height: min(480px, var(--nav-menu-available, max(0px, calc(100vh - 88px))));
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding: 8px;
+      visibility: visible;
+      pointer-events: auto;
       padding: 8px 0 16px;
     }
 
-    /* Each link — full width, tap-friendly */
-    .nav-links li { width: 100%; }
+    /* Each item retains its full height inside the scrollable panel. */
+    .nav-links li { width: 100%; flex-shrink: 0; }
+    .nav-links a:focus-visible { outline-offset: -4px; }
 
     .nav-link {
       display: block;
@@ -380,11 +413,6 @@
       border-bottom: 1px solid rgba(255,255,255,0.05);
       border-radius: 0;
       white-space: normal;
-    }
-
-    .nav-link:hover {
-      background: rgba(201,168,76,0.1);
-      color: var(--gold);
     }
 
     .nav-links li:last-child .nav-link,
@@ -414,7 +442,9 @@
     position: relative;
     min-height: 100vh;
     background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800&q=90') center/cover no-repeat;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(auto, 1fr) auto;
     align-items: center;
     overflow: hidden;
   }
@@ -547,11 +577,13 @@
     background: rgba(201,168,76,0.08);
   }
 
+  /* A dedicated grid row follows the hero content. It cannot cover its CTAs. */
   .hero-scroll-indicator {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto clamp(16px, 3vh, 40px);
+    pointer-events: none;
     z-index: 2;
     display: flex;
     flex-direction: column;
@@ -563,9 +595,9 @@
 
   .scroll-line {
     width: 1px;
-    height: 50px;
+    height: clamp(28px, 6vh, 50px);
     background: linear-gradient(to bottom, var(--gold), transparent);
-    animation: scrollPulse 2s infinite;
+    animation: scrollPulse 2s 2;
   }
 
   .scroll-text {
@@ -1895,6 +1927,41 @@ html {
   .gallery-item img { height: 260px; }
 }
 
+/* ===== STAGE 02 — zoom / reflow barriers ===== */
+/* The decorative cue is now in normal flow at every viewport size.
+   Honour motion preferences for the restored cue; leave it visible and still. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-indicator { opacity: 1; animation: none; }
+  .scroll-line { animation: none; }
+}
+
+/* The disclosure is not a modal. Close on leaving the nav; while open,
+   prevent underlying document scroll and permit scrolling inside the panel. */
+@media (max-width: 767px) {
+  html.nav-menu-open, html.nav-menu-open body { overflow: hidden; }
+  html.nav-menu-open .wa-float { display: none; }
+  html { scroll-padding-top: var(--nav-header-height, 72px); }
+}
+
+/* On a short viewport (including high zoom), an always-fixed masthead can
+   consume most of the available reading area. Let it scroll in normal flow. */
+@media (max-height: 360px) {
+  #mainNav { position: relative; }
+  html { scroll-padding-top: 0; }
+  .hero-content { padding-top: 28px; padding-bottom: 28px; }
+}
+@media (max-width: 767px) and (max-height: 360px) {
+  #mainNav, #mainNav.scrolled { padding: 0; }
+  .nav-inner { padding: 6px 14px; }
+  .nav-logo-circle { width: 32px; height: 32px; }
+  .nav-links.open { padding: 4px 0 8px; }
+}
+
+/* Redundant floating overlay only; in-flow/nav/footer WhatsApp links remain. */
+@media (max-width: 360px), (max-height: 360px) {
+  .wa-float { display: none; }
+}
+
 </style>
 
 <!-- ============================================================
@@ -3127,41 +3194,110 @@ document.addEventListener('DOMContentLoaded', function() {
   const navMenu   = document.getElementById('navMenu');
 
   if (navToggle && navMenu) {
+    const mobileNav = window.matchMedia('(max-width: 767px)');
+    const root = document.documentElement;
 
-    // Toggle open/close on button click
-    navToggle.addEventListener('click', function () {
-      const isOpen = navMenu.classList.toggle('open');
+    // Measure the real header, including its actual zoomed/wrapped height,
+    // and constrain the dropdown to the visible space below it.
+    function syncMenuSpace() {
+      const rect = nav.getBoundingClientRect();
+      root.style.setProperty('--nav-header-height', Math.ceil(rect.height) + 'px');
+      if (!mobileNav.matches || !navMenu.classList.contains('open')) return;
+      const viewportHeight = window.visualViewport
+        ? Math.min(window.innerHeight, window.visualViewport.height)
+        : window.innerHeight;
+      const available = Math.max(0, Math.floor(viewportHeight - Math.max(0, rect.bottom)));
+      navMenu.style.setProperty('--nav-menu-available', available + 'px');
+    }
+
+    function setMenuOpen(open, restoreFocus = false) {
+      const isOpen = Boolean(open && mobileNav.matches);
+      navMenu.classList.toggle('open', isOpen);
+      root.classList.toggle('nav-menu-open', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
       navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      if (isOpen) {
+        syncMenuSpace();
+        navMenu.scrollTop = 0;
+      } else {
+        navMenu.style.removeProperty('--nav-menu-available');
+        if (restoreFocus && mobileNav.matches) navToggle.focus({ preventScroll: true });
+      }
+    }
+
+    navToggle.addEventListener('click', function () {
+      setMenuOpen(!navMenu.classList.contains('open'));
     });
 
-    // Close menu when any nav link is clicked
+    // Keep the native links and their destinations. Unlock the page before
+    // following an anchor; restore logical focus for the closed disclosure.
     navMenu.querySelectorAll('.nav-link, .nav-cta').forEach(function (link) {
       link.addEventListener('click', function () {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open navigation menu');
+        const wasOpen = navMenu.classList.contains('open');
+        setMenuOpen(false);
+        if (!wasOpen) return;
+        const href = link.getAttribute('href');
+        const target = href && href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+        if (target) {
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        } else {
+          navToggle.focus({ preventScroll: true });
+        }
       });
     });
 
-    // Close menu on Escape key
+    // Escape returns focus to the controlling button.
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open navigation menu');
-        navToggle.focus();
+        e.preventDefault();
+        setMenuOpen(false, true);
       }
     });
 
-    // Close menu when clicking outside
-    document.addEventListener('click', function (e) {
-      if (!nav.contains(e.target) && navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open navigation menu');
+    // Keep keyboard-focused links within the independently scrolling panel.
+    navMenu.addEventListener('focusin', function (e) {
+      if (!mobileNav.matches || !navMenu.classList.contains('open')) return;
+      const item = e.target.closest('a');
+      if (!item) return;
+      const panelRect = navMenu.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      if (itemRect.top < panelRect.top + 4) {
+        navMenu.scrollTop += itemRect.top - panelRect.top - 4;
+      } else if (itemRect.bottom > panelRect.bottom - 4) {
+        navMenu.scrollTop += itemRect.bottom - panelRect.bottom + 4;
       }
     });
+
+    // Non-modal navigation: Tab can leave; close so the page is never locked.
+    document.addEventListener('focusin', function (e) {
+      if (!nav.contains(e.target) && navMenu.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target) && navMenu.classList.contains('open')) {
+        setMenuOpen(false, navMenu.contains(document.activeElement));
+      }
+    });
+
+    // Reset on desktop resize and recompute on zoom/orientation/header resize.
+    function handleNavResize() {
+      if (!mobileNav.matches && navMenu.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+      syncMenuSpace();
+    }
+    window.addEventListener('resize', handleNavResize);
+    mobileNav.addEventListener('change', handleNavResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleNavResize);
+    }
+    if ('ResizeObserver' in window) {
+      const navObserver = new ResizeObserver(syncMenuSpace);
+      navObserver.observe(nav);
+    }
+    syncMenuSpace();
   }
   // ─────────────────────────────────────────────────────────────
 

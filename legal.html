@@ -14,7 +14,7 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self';
                  script-src 'none';
-                 style-src 'self' 'sha256-MQKuGJyyNrIqIeiB8qgqWiDtWuC289TCpXB/EFCMJa0=' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+                 style-src 'self' 'sha256-rdZ1rR5FmCqpS9ajxHki+qU0qAVhAglmKR2wWKG1md0=' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
                  font-src 'self' https://cdnjs.cloudflare.com;
                  img-src 'self' data:;
                  connect-src 'none';
@@ -203,6 +203,16 @@
       .summary { padding: 1.3rem 1.1rem 1rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Stage 02: remove only redundant fixed overlays on constrained viewports. */
+    @media (max-width: 360px), (max-height: 360px) {
+      .wa-float { display: none; }
+    }
+    /* Keep the privacy content readable at high zoom; header remains in flow. */
+    @media (max-height: 360px) {
+      .site-head { position: static; }
+      html { scroll-padding-top: 0; }
+    }
 </style>
 </head>
 <body>
