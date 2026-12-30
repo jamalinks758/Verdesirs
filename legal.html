@@ -14,8 +14,8 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self';
                  script-src 'none';
-                 style-src 'self' 'sha256-MQKuGJyyNrIqIeiB8qgqWiDtWuC289TCpXB/EFCMJa0=' https://cdn.jsdelivr.net https://fonts.googleapis.com https://cdnjs.cloudflare.com;
-                 font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                 style-src 'self' 'sha256-MQKuGJyyNrIqIeiB8qgqWiDtWuC289TCpXB/EFCMJa0=' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+                 font-src 'self' https://cdnjs.cloudflare.com;
                  img-src 'self' data:;
                  connect-src 'none';
                  object-src 'none';
@@ -58,10 +58,8 @@
         rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous">
-  <!-- Google Fonts: plain stylesheet (the print/onload trick needs an inline handler, which this CSP blocks) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+  <!-- Local typography: same-origin stylesheet; no JavaScript required. -->
+  <link rel="stylesheet" href="/assets/css/fonts.css">
   <!-- Font Awesome 6.5.1 — same file and SRI hash as index.html -->
   <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -81,7 +79,7 @@
         "name": "Privacy Policy & Terms | Verdesirs Consulting Inc.",
         "description": "How Verdesirs Consulting Inc. handles your information, plus the terms for using this website.",
         "inLanguage": "en",
-        "dateModified": "2026-10-26",
+        "dateModified": "2026-12-29",
         "publisher": { "@type": "GeneralContractor", "name": "Verdesirs Consulting Inc.", "url": "https://www.verdesirsconsultinginc.com" }
       },
       {
@@ -226,7 +224,7 @@
 
       <div class="intro">
         <h1>Privacy Policy &amp; Terms</h1>
-        <p class="updated">Last updated: 26 October 2026</p>
+        <p class="updated">Last updated: 29 December 2026</p>
       </div>
 
       <div class="summary" role="note" aria-labelledby="summary-heading">
@@ -275,7 +273,7 @@
             <p>Like every website, some technical information is handled by the companies that deliver the site to your screen. When your browser loads a page, it shares your IP address and basic browser details with:</p>
             <ul>
               <li>GitHub Pages, which hosts this website and keeps short-term technical logs for security.</li>
-              <li>jsDelivr, cdnjs (Cloudflare) and Google Fonts, which supply the page's layout styles, icons and fonts.</li>
+              <li>jsDelivr, which supplies page layout styles, and cdnjs (Cloudflare), which supplies icon styles and icon fonts. The website's text fonts are served from this website.</li>
             </ul>
             <p>We do not receive or control those logs. Each company handles them under its own privacy policy, listed below.</p>
 
@@ -316,7 +314,7 @@
                   <tr><td>Instagram (Meta)</td><td>Our public page and direct messages</td><td><a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer">Instagram privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
                   <tr><td>Gmail (Google)</td><td>Receiving and replying to email</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
                   <tr><td>GitHub Pages</td><td>Hosting this website</td><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
-                  <tr><td>Google Fonts</td><td>Fonts on this website</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
+
                   <tr><td>jsDelivr</td><td>Page layout styles</td><td><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsDelivr privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
                   <tr><td>cdnjs (Cloudflare)</td><td>Icons on this website</td><td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></td></tr>
                 </tbody>
